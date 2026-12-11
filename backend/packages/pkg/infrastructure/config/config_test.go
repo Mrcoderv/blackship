@@ -12,6 +12,7 @@ func TestLoadWithoutEnvFile(t *testing.T) {
 		"CASDOOR_APPLICATION":   "app",
 		"CASDOOR_ENDPOINT":      "https://auth.test",
 		"CASDOOR_ORGANIZATION":  "org",
+		"CASDOOR_GROUP":         "group",
 	} {
 		t.Setenv(k, v)
 	}
