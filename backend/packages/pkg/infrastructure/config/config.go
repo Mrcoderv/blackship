@@ -9,15 +9,15 @@ import (
 )
 
 type Config struct {
-	AppPort                string `mapstructure:"APP_PORT"`
-	DatabaseURL            string `mapstructure:"DATABASE_URL"`
+	AppPort                string   `mapstructure:"APP_PORT"`
+	DatabaseURL            string   `mapstructure:"DATABASE_URL"`
 	AllowedOrigins         []string `mapstructure:"ALLOWED_ORIGINS"`
-	CountryServiceURL      string `mapstructure:"COUNTRY_SERVICE_URL"`
-	GodURL                 string `mapstructure:"GOD_URL"`
-	CentralDirectorySecret string `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
-	AppEnv                 string `mapstructure:"APP_ENV"`
-	LogLevel               string `mapstructure:"LOG_LEVEL"`
-	LogDir                 string `mapstructure:"LOG_DIR"`
+	CountryServiceURL      string   `mapstructure:"COUNTRY_SERVICE_URL"`
+	GodURL                 string   `mapstructure:"GOD_URL"`
+	CentralDirectorySecret string   `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
+	AppEnv                 string   `mapstructure:"APP_ENV"`
+	LogLevel               string   `mapstructure:"LOG_LEVEL"`
+	LogDir                 string   `mapstructure:"LOG_DIR"`
 
 	// Application log records saved to the app_log table.
 	LogDBEnabled       bool   `mapstructure:"LOG_DB_ENABLED"`
