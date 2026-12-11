@@ -149,6 +149,8 @@ func (s *Interactor) List(ctx context.Context, enterpriseID string, f port.ListF
 		f.PageSize = 100
 	}
 	f.Search = strings.TrimSpace(f.Search)
+	f.Query = strings.TrimSpace(f.Query)
+	f.Partner = strings.TrimSpace(f.Partner)
 
 	items, total, err := s.repo.List(ctx, enterpriseID, f)
 	if err != nil {
@@ -163,12 +165,21 @@ func (s *Interactor) List(ctx context.Context, enterpriseID string, f port.ListF
 	}, nil
 }
 
+func (s *Interactor) Partners(ctx context.Context) ([]string, error) {
+	names, err := s.repo.Partners(ctx)
+	if err != nil {
+		s.logger.Error("university partner list failed", "error", err)
+		return nil, err
+	}
+	return names, nil
+}
+
 func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.University, error) {
 	if !validID(in.EnterpriseID) || in.ID == "" {
 		return nil, domainerror.ErrUniversityInvalidInput
 	}
 
-	// Load what this caller can see (published, or their own draft).
+	// Load the university (drafts are visible to every caller).
 	u, err := s.repo.GetByID(ctx, in.EnterpriseID, in.ID)
 	if err != nil {
 		s.logger.Error("university update lookup failed", "university_id", in.ID, "error", err)

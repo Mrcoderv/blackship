@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 
+	"models"
+
 	"github.com/jackc/pgx/v5"
 	"gorm.io/gorm"
 )
@@ -22,7 +24,6 @@ func snapshotSQL(table string) string {
 	return fmt.Sprintf("SELECT to_jsonb(t)::text FROM %[1]s t WHERE %[1]s_id = $1 FOR UPDATE", table)
 }
 
-// logSQL args: id, action, old row JSON, actor enterprise ID, is platform.
 func logSQL(table string) string {
 	return fmt.Sprintf(`
 WITH cur AS (
@@ -31,16 +32,16 @@ WITH cur AS (
     SELECT n, coalesce((
         SELECT jsonb_object_agg(k, jsonb_build_object('old', $3::jsonb->k, 'new', n->k))
         FROM jsonb_object_keys(n) AS k
-        WHERE k NOT IN ('created_at', 'updated_at', 'updated_version')
+        WHERE k NOT IN ('created_at', 'updated_at', 'updated_version', 'match_key', 'match_text')
           AND (($2::text = 'CREATE' AND $3::jsonb IS NULL)
                OR ($3::jsonb IS NOT NULL AND ($3::jsonb->k) IS DISTINCT FROM (n->k)))), '{}') AS diff
     FROM cur
 )
 INSERT INTO directory_log (entity_type, entity_id, university_id, action, version,
-    owner_enterprise_id, actor_enterprise_id, actor_enterprise_name, actor_is_platform, changes)
+    owner_enterprise_id, actor_enterprise_id, actor_enterprise_name, actor_is_platform, actor_user_name, changes)
 SELECT '%[1]s', $1, n->>'university_id', $2::text, (n->>'updated_version')::bigint,
     n->>'created_by_enterprise_id', nullif($4::text, ''),
-    (SELECT name FROM enterprise WHERE enterprise_id = $4::text), $5::boolean, diff
+    (SELECT name FROM enterprise WHERE enterprise_id = $4::text), $5::boolean, nullif($6::text, ''), diff
 FROM d
 WHERE $2::text <> 'UPDATE' OR diff <> '{}'`, table)
 }
@@ -59,7 +60,7 @@ func gormSnapshot(tx *gorm.DB, table, id string) (*string, error) {
 }
 
 func gormLog(tx *gorm.DB, table, id, action string, old *string, actor string, platform bool) error {
-	_, err := tx.Statement.ConnPool.ExecContext(tx.Statement.Context, logSQL(table), id, action, old, actor, platform)
+	_, err := tx.Statement.ConnPool.ExecContext(tx.Statement.Context, logSQL(table), id, action, old, actor, platform, models.ActorName(tx.Statement.Context))
 	return err
 }
 
@@ -77,6 +78,6 @@ func pgxSnapshot(ctx context.Context, tx pgx.Tx, table, id string) (*string, err
 }
 
 func pgxLog(ctx context.Context, tx pgx.Tx, table, id, action string, old *string, actor string, platform bool) error {
-	_, err := tx.Exec(ctx, logSQL(table), id, action, old, actor, platform)
+	_, err := tx.Exec(ctx, logSQL(table), id, action, old, actor, platform, models.ActorName(ctx))
 	return err
 }

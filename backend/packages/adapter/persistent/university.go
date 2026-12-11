@@ -2,8 +2,10 @@ package persistent
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -20,20 +22,6 @@ type UniversityRepository struct {
 }
 
 func NewUniversityRepository(db *gorm.DB) *UniversityRepository { return &UniversityRepository{db: db} }
-
-// visibleTo: published rows are visible to everyone; drafts only to their creator.
-func visibleTo(enterpriseID string) func(*gorm.DB) *gorm.DB {
-	if enterpriseID == "" {
-		return func(db *gorm.DB) *gorm.DB {
-			return db.Where("status = ?", string(models.StatusPublished))
-		}
-	}
-
-	return func(db *gorm.DB) *gorm.DB {
-		return db.Where("(status = ? OR created_by_enterprise_id = ?)",
-			string(models.StatusPublished), enterpriseID)
-	}
-}
 
 // translate turns database errors into domain errors.
 func translate(err error) error {
@@ -59,11 +47,11 @@ func translate(err error) error {
 
 func (r *UniversityRepository) Create(ctx context.Context, u *models.University) error {
 	m := toModel(u, universityModel{}, u.CreatedByEnterpriseID)
-err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-	if err := tx.Create(&m).Error; err != nil {
-		return translate(err)
-	}
-	return gormLog(tx, "university", m.ID, actionCreate, nil, u.CreatedByEnterpriseID, false)
+	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&m).Error; err != nil {
+			return translate(err)
+		}
+		return gormLog(tx, "university", m.ID, actionCreate, nil, u.CreatedByEnterpriseID, false)
 	})
 	if err != nil {
 		return err
@@ -75,20 +63,21 @@ err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 func (r *UniversityRepository) GetByID(ctx context.Context, enterpriseID, id string) (*models.University, error) {
 	var m universityModel
 	err := r.db.WithContext(ctx).
-		Scopes(visibleTo(enterpriseID)).
 		Where("university_id = ?", id).
 		Take(&m).Error
 	if err != nil {
 		return nil, translate(err)
 	}
 	u := toDomain(m, enterpriseID)
+	if err := r.fillCountryName(ctx, &u); err != nil {
+		return nil, err
+	}
 	return &u, nil
 }
 
 func (r *UniversityRepository) GetBySlug(ctx context.Context, enterpriseID, slug string) (*models.University, error) {
 	var m universityModel
 	err := r.db.WithContext(ctx).
-		Scopes(visibleTo(enterpriseID)).
 		Where("slug = ?", slug).
 		Take(&m).Error
 
@@ -112,6 +101,9 @@ func (r *UniversityRepository) GetBySlug(ctx context.Context, enterpriseID, slug
 		return nil, translate(err)
 	}
 	u := toDomain(m, enterpriseID)
+	if err := r.fillCountryName(ctx, &u); err != nil {
+		return nil, err
+	}
 	return &u, nil
 }
 
@@ -127,10 +119,27 @@ func (r *UniversityRepository) List(ctx context.Context, enterpriseID string, f 
 		size = 100
 	}
 
-	q := r.db.WithContext(ctx).Model(&universityModel{}).Scopes(visibleTo(enterpriseID))
+	q := r.db.WithContext(ctx).Model(&universityModel{})
 
 	if f.Search != "" {
 		q = q.Where("name ILIKE ?", "%"+f.Search+"%")
+	}
+	if f.Query != "" {
+		like := likePattern(f.Query)
+		cond := "name ILIKE @like OR slug ILIKE @like OR country_iso ILIKE @like OR created_by_enterprise_name ILIKE @like" +
+			" OR EXISTS (SELECT 1 FROM country co WHERE co.country_iso = university.country_iso AND co.name ILIKE @like)"
+		if matchesAsterconsult(f.Query) {
+			// only universities that are displayed as "Asterconsult"
+			cond += " OR (is_asterconsult AND COALESCE(created_by_enterprise_id, '') = '' AND created_by_enterprise_name = '')"
+		}
+		q = q.Where("("+cond+")", sql.Named("like", like))
+	}
+	if f.Partner != "" {
+		cond := "created_by_enterprise_name ILIKE ?"
+		if matchesAsterconsult(f.Partner) {
+			cond += " OR is_asterconsult"
+		}
+		q = q.Where("("+cond+")", likePattern(f.Partner))
 	}
 	if f.CountryISO != "" {
 		q = q.Where("country_iso = ?", strings.ToUpper(f.CountryISO))
@@ -178,17 +187,93 @@ func (r *UniversityRepository) List(ctx context.Context, enterpriseID string, f 
 	}
 
 	out := make([]models.University, 0, len(rows))
+	isos := make([]string, 0, len(rows))
 	for _, m := range rows {
 		out = append(out, toDomain(m, enterpriseID))
+		isos = append(isos, m.CountryISO)
+	}
+
+	// One indexed lookup for the whole page, so clients never need a
+	// separate countries call just to display names.
+	names, err := r.countryNames(ctx, isos)
+	if err != nil {
+		return nil, 0, err
+	}
+	for i := range out {
+		out[i].CountryName = names[strings.ToUpper(out[i].CountryISO)]
 	}
 	return out, int(total), nil
+}
+
+// Partners returns the distinct partner names shown in the university list.
+func (r *UniversityRepository) Partners(ctx context.Context) ([]string, error) {
+	names := []string{}
+	if err := r.db.WithContext(ctx).Model(&universityModel{}).
+		Where("btrim(created_by_enterprise_name) <> ''").
+		Distinct().
+		Order("1").
+		Pluck("btrim(created_by_enterprise_name)", &names).Error; err != nil {
+		return nil, err
+	}
+	var n int64
+	if err := r.db.WithContext(ctx).Model(&universityModel{}).
+		Where("is_asterconsult").Limit(1).Count(&n).Error; err != nil {
+		return nil, err
+	}
+	if n > 0 && !slices.Contains(names, "Asterconsult") {
+		names = append(names, "Asterconsult")
+	}
+	return names, nil
+}
+
+// countryNames returns country_iso -> display name for the given ISO codes.
+func (r *UniversityRepository) countryNames(ctx context.Context, isos []string) (map[string]string, error) {
+	names := make(map[string]string, len(isos))
+	unique := make([]string, 0, len(isos))
+	for _, iso := range isos {
+		iso = strings.ToUpper(strings.TrimSpace(iso))
+		if iso == "" {
+			continue
+		}
+		if _, seen := names[iso]; !seen {
+			names[iso] = ""
+			unique = append(unique, iso)
+		}
+	}
+	if len(unique) == 0 {
+		return names, nil
+	}
+
+	var rows []struct {
+		CountryISO string
+		Name       string
+	}
+	if err := r.db.WithContext(ctx).
+		Table("country").
+		Select("country_iso, name").
+		Where("country_iso IN ?", unique).
+		Scan(&rows).Error; err != nil {
+		return nil, err
+	}
+	for _, row := range rows {
+		names[strings.ToUpper(row.CountryISO)] = row.Name
+	}
+	return names, nil
+}
+
+func (r *UniversityRepository) fillCountryName(ctx context.Context, u *models.University) error {
+	names, err := r.countryNames(ctx, []string{u.CountryISO})
+	if err != nil {
+		return err
+	}
+	u.CountryName = names[strings.ToUpper(u.CountryISO)]
+	return nil
 }
 
 func (r *UniversityRepository) Update(ctx context.Context, enterpriseID string, u *models.University) error {
 	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var cur universityModel
 		err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Scopes(visibleTo(enterpriseID)).
 			Where("university_id = ?", u.ID).
 			Take(&cur).Error
 		if err != nil {
