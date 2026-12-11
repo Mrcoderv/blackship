@@ -38,7 +38,7 @@ var insertColumns = []string{
 
 // updateColumns are the shared (non-private) mutable columns.
 var updateColumns = []string{
-	"is_asterconsult", "course_name", "course_code", "status", "is_online", "is_verified",
+	"course_name", "course_code", "status", "is_online", "is_verified",
 	"level", "level_code", "degree", "stream", "faculty", "faculty_code", "course_language",
 	"duration", "duration_unit", "duration_months", "course_period", "interview_required",
 	"intake_months", "fee_currency", "start_date", "next_start_date", "deadline",
@@ -89,7 +89,7 @@ func updateValues(c *models.Course) []any {
 		intakes = []string{}
 	}
 	return []any{
-		c.IsAsterconsult, c.Name, nilIfEmpty(c.Code), string(c.Status), c.IsOnline, c.IsVerified,
+		c.Name, nilIfEmpty(c.Code), string(c.Status), c.IsOnline, c.IsVerified,
 		nilIfEmpty(c.Level), nilIfEmpty(c.LevelCode), nilIfEmpty(c.Degree), nilIfEmpty(c.Stream), nilIfEmpty(c.Faculty), nilIfEmpty(c.FacultyCode), nilIfEmpty(c.Language),
 		c.Duration, nilIfEmpty(c.DurationUnit), c.DurationMonths, nilIfEmpty(c.CoursePeriod), c.InterviewRequired,
 		intakes, nilIfEmpty(c.FeeCurrency), c.StartDate, c.NextStartDate, c.Deadline,
@@ -133,7 +133,7 @@ func buildSearch(v models.Viewer, f models.CourseFilter) (string, []any, string,
 			"(c.created_by_enterprise_id IS NULL AND " + metadataPartnerSQL + " ILIKE " + p + ")",
 		}
 		if matchesAsterconsult(f.PartnerSearch) {
-			matches = append(matches, "c.is_asterconsult")
+			matches = append(matches, "(c.is_asterconsult AND c.created_by_enterprise_id IS NULL)")
 		}
 		clauses = append(clauses, "("+strings.Join(matches, " OR ")+")")
 	}
@@ -240,6 +240,10 @@ func buildSearch(v models.Viewer, f models.CourseFilter) (string, []any, string,
 		vp := add(f.MaximumScholarship)
 		clauses = append(clauses, fmt.Sprintf("(c.scholarship -> %s ->> '%s')::numeric <= %s", kp, scholarshipField, vp))
 	}
+	if f.IsAsterconsult != nil {
+		p := add(*f.IsAsterconsult)
+		clauses = append(clauses, "c.is_asterconsult = "+p)
+	}
 	if f.Verified {
 		clauses = append(clauses, "c.is_verified = true")
 	}
@@ -333,7 +337,7 @@ const courseListColumns = `, u.name, u.country_iso,
 				AND eu.created_by_enterprise_name <> ''
 			ORDER BY eu.university_id LIMIT 1),
 		CASE
-			WHEN c.is_asterconsult THEN 'Asterconsult'
+			WHEN c.is_asterconsult AND c.created_by_enterprise_id IS NULL THEN 'Asterconsult'
 			WHEN c.created_by_enterprise_id IS NULL THEN ` + metadataPartnerSQL + `
 			ELSE u.created_by_enterprise_name
 		END)`

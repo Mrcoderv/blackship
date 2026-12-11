@@ -152,8 +152,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 		return nil, err
 	}
 
-	// Validate is_asterconsult / created_by_enterprise_id relationship is maintained
-	if cur.IsAsterconsult != in.Viewer.IsPlatform {
+	// Ownership is determined by creator ID, since the is_asterconsult flag may
+	// already be true on an enterprise-owned record.
+	if (cur.CreatedByEnterpriseID == "") != in.Viewer.IsPlatform {
 		return nil, domainerror.ErrCourseForbidden
 	}
 
