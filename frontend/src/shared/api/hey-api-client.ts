@@ -4,10 +4,10 @@ import { client as universityClient } from '@/client/university/client.gen';
 import { unwrapEnvelopeResponse } from '@/shared/api/envelope';
 import { getToken, login } from '@/shared/auth';
 
-const configuredBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+const apiOrigin = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '') ?? '';
 
 const clientConfig = {
-  baseUrl: configuredBaseUrl || '/api/v1',
+  baseUrl: `${apiOrigin}/api/v1`,
 };
 
 const countryClient = createClient(createConfig());
