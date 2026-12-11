@@ -3,6 +3,7 @@ package config
 import (
 	"encoding/base64"
 	"fmt"
+	"strings"
 
 	"github.com/spf13/viper"
 )
@@ -10,7 +11,7 @@ import (
 type Config struct {
 	AppPort                string `mapstructure:"APP_PORT"`
 	DatabaseURL            string `mapstructure:"DATABASE_URL"`
-	FrontendOrigin         string `mapstructure:"FRONTEND_ORIGIN"`
+	AllowedOrigins         []string
 	CountryServiceURL      string `mapstructure:"COUNTRY_SERVICE_URL"`
 	GodURL                 string `mapstructure:"GOD_URL"`
 	CentralDirectorySecret string `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
@@ -50,7 +51,7 @@ func Load() (*Config, error) {
 	cfg := &Config{
 		AppPort:                viper.GetString("APP_PORT"),
 		DatabaseURL:            viper.GetString("DATABASE_URL"),
-		FrontendOrigin:         viper.GetString("FRONTEND_ORIGIN"),
+		AllowedOrigins:         splitOrigins(viper.GetString("ALLOWED_ORIGINS")),
 		CountryServiceURL:      viper.GetString("COUNTRY_SERVICE_URL"),
 		GodURL:                 viper.GetString("GOD_URL"),
 		CentralDirectorySecret: viper.GetString("CENTRAL_DIRECTORY_SECRET"),
@@ -96,8 +97,8 @@ func Load() (*Config, error) {
 		return nil, fmt.Errorf("DATABASE_URL is required")
 	}
 
-	if cfg.FrontendOrigin == "" {
-		cfg.FrontendOrigin = "http://localhost:5173"
+	if len(cfg.AllowedOrigins) == 0 {
+		cfg.AllowedOrigins = []string{"http://localhost:5173"}
 	}
 	if cfg.CountryServiceURL == "" {
 		cfg.CountryServiceURL = "https://country.dev.asterconsult.app"
@@ -120,4 +121,14 @@ func Load() (*Config, error) {
 	cfg.CasdoorCertificate = string(cert)
 
 	return cfg, nil
+}
+
+func splitOrigins(s string) []string {
+	var out []string
+	for o := range strings.SplitSeq(s, ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			out = append(out, o)
+		}
+	}
+	return out
 }
