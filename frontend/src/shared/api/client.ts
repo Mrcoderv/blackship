@@ -1,10 +1,9 @@
-import { readEnv } from '../config/env';
 import { getToken, login } from '@/shared/auth';
 
 import { unwrapEnvelopeResponse } from '@/shared/api/envelope';
 
-const BASE_URL = readEnv('VITE_API_URL') ?? '';
-const ENTERPRISE_ID = readEnv('VITE_ENTERPRISE_ID')?.trim();
+const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+const ENTERPRISE_ID = import.meta.env.VITE_ENTERPRISE_ID?.trim();
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   if (ENTERPRISE_ID && ENTERPRISE_ID.length > 16) {

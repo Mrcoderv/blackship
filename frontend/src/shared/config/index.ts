@@ -1,2 +1,2 @@
 export { ROUTES } from "./routes";
-export { env, readEnv } from "./env";
+export { env } from "./env";
