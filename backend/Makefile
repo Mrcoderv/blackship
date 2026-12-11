@@ -30,7 +30,7 @@ tidy:
 migrate:
 	@if [ -z "$$DATABASE_URL" ] && [ -f .env ]; then set -a; . ./.env; set +a; fi; \
 	if [ -z "$$DATABASE_URL" ]; then echo "DATABASE_URL must be set in the environment or .env" >&2; exit 1; fi; \
-	atlas migrate apply --env local --var "database_url=$$DATABASE_URL"
+	atlas migrate apply --env local
 
 # Load the dummy universities and courses. Safe to run repeatedly.
 seed:
