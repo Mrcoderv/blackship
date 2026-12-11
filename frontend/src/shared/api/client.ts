@@ -2,7 +2,7 @@ import { getToken, login } from '@/shared/auth';
 
 import { unwrapEnvelopeResponse } from '@/shared/api/envelope';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+const BASE_URL = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`;
 const ENTERPRISE_ID = import.meta.env.VITE_ENTERPRISE_ID?.trim();
 
 /** Use the record owner for mutations, with the configured enterprise as fallback. */

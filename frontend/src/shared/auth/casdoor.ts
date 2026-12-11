@@ -1,6 +1,6 @@
 import Sdk from 'casdoor-js-sdk';
 
-const API_URL = import.meta.env.VITE_API_URL ?? '';
+const API_URL = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`;
 const SERVER_URL = import.meta.env.VITE_CASDOOR_SERVER_URL;
 const TOKEN_KEY = 'access_token';
 const REDIRECT_KEY = 'redirect';

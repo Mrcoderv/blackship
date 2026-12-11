@@ -2,21 +2,24 @@ package config
 
 import (
 	"encoding/base64"
+	"errors"
 	"fmt"
+	"io/fs"
+	"strings"
 
 	"github.com/spf13/viper"
 )
 
 type Config struct {
-	AppPort                string `mapstructure:"APP_PORT"`
-	DatabaseURL            string `mapstructure:"DATABASE_URL"`
-	FrontendOrigin         string `mapstructure:"FRONTEND_ORIGIN"`
-	CountryServiceURL      string `mapstructure:"COUNTRY_SERVICE_URL"`
-	GodURL                 string `mapstructure:"GOD_URL"`
-	CentralDirectorySecret string `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
-	AppEnv                 string `mapstructure:"APP_ENV"`
-	LogLevel               string `mapstructure:"LOG_LEVEL"`
-	LogDir                 string `mapstructure:"LOG_DIR"`
+	AppPort                string   `mapstructure:"APP_PORT"`
+	DatabaseURL            string   `mapstructure:"DATABASE_URL"`
+	AllowedOrigins         []string `mapstructure:"ALLOWED_ORIGINS"`
+	CountryServiceURL      string   `mapstructure:"COUNTRY_SERVICE_URL"`
+	GodURL                 string   `mapstructure:"GOD_URL"`
+	CentralDirectorySecret string   `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
+	AppEnv                 string   `mapstructure:"APP_ENV"`
+	LogLevel               string   `mapstructure:"LOG_LEVEL"`
+	LogDir                 string   `mapstructure:"LOG_DIR"`
 
 	// Application log records saved to the app_log table.
 	LogDBEnabled       bool   `mapstructure:"LOG_DB_ENABLED"`
@@ -39,18 +42,17 @@ func Load() (*Config, error) {
 	viper.SetConfigFile(".env")
 	viper.SetConfigType("env")
 
-	// Read .env file
-	if err := viper.ReadInConfig(); err != nil {
+	// .env is optional; containers pass config as environment variables.
+	if err := viper.ReadInConfig(); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return nil, fmt.Errorf("failed to read config: %w", err)
 	}
 
-	// Read environment variables
 	viper.AutomaticEnv()
 
 	cfg := &Config{
 		AppPort:                viper.GetString("APP_PORT"),
 		DatabaseURL:            viper.GetString("DATABASE_URL"),
-		FrontendOrigin:         viper.GetString("FRONTEND_ORIGIN"),
+		AllowedOrigins:         splitOrigins(viper.GetString("ALLOWED_ORIGINS")),
 		CountryServiceURL:      viper.GetString("COUNTRY_SERVICE_URL"),
 		GodURL:                 viper.GetString("GOD_URL"),
 		CentralDirectorySecret: viper.GetString("CENTRAL_DIRECTORY_SECRET"),
@@ -96,8 +98,8 @@ func Load() (*Config, error) {
 		return nil, fmt.Errorf("DATABASE_URL is required")
 	}
 
-	if cfg.FrontendOrigin == "" {
-		cfg.FrontendOrigin = "http://localhost:5173"
+	if len(cfg.AllowedOrigins) == 0 {
+		cfg.AllowedOrigins = []string{"http://localhost:5173"}
 	}
 	if cfg.CountryServiceURL == "" {
 		cfg.CountryServiceURL = "https://country.dev.asterconsult.app"
@@ -120,4 +122,14 @@ func Load() (*Config, error) {
 	cfg.CasdoorCertificate = string(cert)
 
 	return cfg, nil
+}
+
+func splitOrigins(s string) []string {
+	var out []string
+	for o := range strings.SplitSeq(s, ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			out = append(out, o)
+		}
+	}
+	return out
 }
