@@ -2,7 +2,9 @@ package config
 
 import (
 	"encoding/base64"
+	"errors"
 	"fmt"
+	"io/fs"
 	"strings"
 
 	"github.com/spf13/viper"
@@ -40,12 +42,11 @@ func Load() (*Config, error) {
 	viper.SetConfigFile(".env")
 	viper.SetConfigType("env")
 
-	// Read .env file
-	if err := viper.ReadInConfig(); err != nil {
+	// .env is optional; containers pass config as environment variables.
+	if err := viper.ReadInConfig(); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return nil, fmt.Errorf("failed to read config: %w", err)
 	}
 
-	// Read environment variables
 	viper.AutomaticEnv()
 
 	cfg := &Config{
