@@ -11,7 +11,7 @@ import (
 type Config struct {
 	AppPort                string `mapstructure:"APP_PORT"`
 	DatabaseURL            string `mapstructure:"DATABASE_URL"`
-	AllowedOrigins         []string
+	AllowedOrigins         []string `mapstructure:"ALLOWED_ORIGINS"`
 	CountryServiceURL      string `mapstructure:"COUNTRY_SERVICE_URL"`
 	GodURL                 string `mapstructure:"GOD_URL"`
 	CentralDirectorySecret string `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
