@@ -1,7 +1,8 @@
+import { readEnv } from '../config/env';
 import Sdk from 'casdoor-js-sdk';
 
-const API_URL = import.meta.env.VITE_API_URL ?? '';
-const SERVER_URL = import.meta.env.VITE_CASDOOR_SERVER_URL;
+const API_URL = readEnv('VITE_API_URL') ?? '';
+const SERVER_URL = readEnv('VITE_CASDOOR_SERVER_URL');
 const TOKEN_KEY = 'access_token';
 const REDIRECT_KEY = 'redirect';
 const STATE_KEY = 'casdoor-state';
@@ -18,9 +19,9 @@ export interface CasdoorProfile {
 
 const casdoorConfig = {
   serverUrl: SERVER_URL,
-  clientId: import.meta.env.VITE_CASDOOR_CLIENT_ID,
-  appName: import.meta.env.VITE_CASDOOR_APP_NAME,
-  organizationName: import.meta.env.VITE_CASDOOR_ORGANIZATION_NAME,
+  clientId: readEnv('VITE_CASDOOR_CLIENT_ID'),
+  appName: readEnv('VITE_CASDOOR_APP_NAME'),
+  organizationName: readEnv('VITE_CASDOOR_ORGANIZATION_NAME'),
   redirectPath: '/callback',
 };
 
