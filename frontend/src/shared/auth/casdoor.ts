@@ -124,7 +124,7 @@ async function ssoLogout(token: string | null): Promise<void> {
 export async function logout(): Promise<void> {
   await ssoLogout(localStorage.getItem(TOKEN_KEY));
   localStorage.removeItem(TOKEN_KEY);
-  window.location.href = '/';
+  window.location.replace('/');
 }
 
 // Ends the rejected account's Casdoor session, so the login page asks again
