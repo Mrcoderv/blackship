@@ -54,12 +54,13 @@ func pick[T any](m jsonMap, enterpriseID string) T {
 }
 
 // put writes one enterprise's value into a keyed map, leaving other keys alone.
+// A value the caller did not send (nil or "") keeps what is stored; {} and [] still clear it.
 // Marshalling can't realistically fail here: the values come from JSON or basic types.
 func put[T any](m jsonMap, enterpriseID string, v T) jsonMap {
 	if m == nil {
 		m = jsonMap{}
 	}
-	if b, err := json.Marshal(v); err == nil {
+	if b, err := json.Marshal(v); err == nil && string(b) != "null" && string(b) != `""` {
 		m[enterpriseID] = b
 	}
 	return m
