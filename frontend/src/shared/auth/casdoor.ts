@@ -6,6 +6,7 @@ const TOKEN_KEY = 'access_token';
 const REDIRECT_KEY = 'redirect';
 const STATE_KEY = 'casdoor-state';
 const REJECTED_KEY = 'casdoor-rejected-token';
+const RETRY_KEY = 'casdoor-login-retried';
 
 export interface CasdoorProfile {
   name?: string;
@@ -87,9 +88,19 @@ export async function completeLogin(search: string): Promise<string> {
   const state = params.get('state');
   const expected = sessionStorage.getItem(STATE_KEY);
   sessionStorage.removeItem(STATE_KEY);
+
   if (!code || !expected || state !== expected) {
+    if (getToken()) return '/';
+    if (!sessionStorage.getItem(RETRY_KEY)) {
+      sessionStorage.setItem(RETRY_KEY, '1');
+      login();
+      return new Promise<never>(() => {});
+    }
+    sessionStorage.removeItem(RETRY_KEY);
     throw new Error('Login link is invalid or expired.');
   }
+  sessionStorage.removeItem(RETRY_KEY);
+
 
   const res = await fetch(`${API_URL}/signin?${new URLSearchParams({ code, state })}`, {
     method: 'POST',
@@ -124,7 +135,7 @@ async function ssoLogout(token: string | null): Promise<void> {
 export async function logout(): Promise<void> {
   await ssoLogout(localStorage.getItem(TOKEN_KEY));
   localStorage.removeItem(TOKEN_KEY);
-  window.location.href = '/';
+  window.location.replace('/');
 }
 
 // Ends the rejected account's Casdoor session, so the login page asks again
