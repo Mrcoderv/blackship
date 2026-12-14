@@ -31,7 +31,7 @@ func slugify(name string) string {
 	return strings.Trim(s, "-")
 }
 
-func validID(id string) bool { return id != "" && len(id) <= 16 }
+func validID(id string) bool    { return id != "" && len(id) <= 16 }
 func optionalID(id string) bool { return len(id) <= 16 }
 
 func (s *Interactor) Create(ctx context.Context, in port.CreateInput) (*models.Course, error) {
@@ -86,6 +86,7 @@ func (s *Interactor) Create(ctx context.Context, in port.CreateInput) (*models.C
 		IntakeMonths:          in.IntakeMonths,
 		FeeCurrency:           in.FeeCurrency,
 		CountryServiceID:      in.CountryServiceID,
+		StartDate:             in.StartDate,
 		BasicCourseDetails:    in.BasicCourseDetails,
 		Info:                  in.Info,
 		Specialization:        in.Specialization,
@@ -159,7 +160,7 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 		in.LevelCode != nil || in.Degree != nil || in.Stream != nil || in.Faculty != nil ||
 		in.FacultyCode != nil || in.Language != nil || in.Duration != nil || in.DurationUnit != nil ||
 		in.DurationMonths != nil || in.CoursePeriod != nil || in.Interview != nil ||
-		in.IntakeMonths != nil || in.FeeCurrency != nil || in.Status != nil
+		in.IntakeMonths != nil || in.FeeCurrency != nil || in.Status != nil || in.StartDate != nil
 	if touchesShared && !isCreator {
 		return nil, domainerror.ErrCourseForbidden
 	}
@@ -218,6 +219,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 	}
 	if in.FeeCurrency != nil {
 		cur.FeeCurrency = *in.FeeCurrency
+	}
+	if in.StartDate != nil {
+		cur.StartDate = in.StartDate
 	}
 	if in.Status != nil {
 		if *in.Status != models.StatusDraft && *in.Status != models.StatusPublished {

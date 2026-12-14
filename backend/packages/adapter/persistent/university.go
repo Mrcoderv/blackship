@@ -48,6 +48,12 @@ func translate(err error) error {
 func (r *UniversityRepository) Create(ctx context.Context, u *models.University) error {
 	m := toModel(u, universityModel{}, u.CreatedByEnterpriseID)
 	err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if m.CreatedByEnterpriseName == "" && u.CreatedByEnterpriseID != "" {
+			if err := tx.Table("enterprise").Select("name").Where("enterprise_id = ?", u.CreatedByEnterpriseID).
+				Scan(&m.CreatedByEnterpriseName).Error; err != nil {
+				return err
+			}
+		}
 		if err := tx.Create(&m).Error; err != nil {
 			return translate(err)
 		}
@@ -310,9 +316,9 @@ func (r *UniversityRepository) Delete(ctx context.Context, enterpriseID, id stri
 			q = q.Where("created_by_enterprise_id = ?", enterpriseID)
 		}
 		res := q.Updates(map[string]any{
-				"deleted_at":      time.Now(),
-				"updated_version": gorm.Expr("updated_version + 1"),
-			})
+			"deleted_at":      time.Now(),
+			"updated_version": gorm.Expr("updated_version + 1"),
+		})
 		if res.Error != nil {
 			return translate(res.Error)
 		}

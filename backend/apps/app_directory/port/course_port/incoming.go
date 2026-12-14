@@ -3,6 +3,7 @@ package courseport
 import (
 	"context"
 	"encoding/json"
+	"time"
 
 	"models"
 )
@@ -29,6 +30,7 @@ type CreateInput struct {
 	IntakeMonths       []string
 	FeeCurrency        string
 	CountryServiceID   string
+	StartDate          *time.Time
 	BasicCourseDetails json.RawMessage
 	Info               json.RawMessage
 	Specialization     json.RawMessage
@@ -63,6 +65,7 @@ type UpdateInput struct {
 	IntakeMonths       *[]string
 	FeeCurrency        *string
 	Status             *models.Status
+	StartDate          *time.Time
 	BasicCourseDetails json.RawMessage
 	Info               json.RawMessage
 	Specialization     json.RawMessage
