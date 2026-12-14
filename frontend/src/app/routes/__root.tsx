@@ -2,16 +2,22 @@ import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { getToken, isAuthConfigured, login } from '@/shared/auth';
 import { Header } from '@/widgets/header';
+import { Sidebar } from '@/widgets/sidebar';
 import { Footer } from '@/widgets/footer';
 
 function RootLayout() {
     return (
-        <div className="flex min-h-screen flex-col bg-white text-slate-900">
-            <Header />
-            <div className="flex-1">
-                <Outlet />
+        <div className="flex min-h-screen bg-slate-50 text-slate-900">
+            <Sidebar />
+            <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+                <div className="lg:hidden">
+                    <Header />
+                </div>
+                <div className="flex-1">
+                    <Outlet />
+                </div>
+                <Footer />
             </div>
-            <Footer />
         </div>
     );
 }

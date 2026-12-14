@@ -69,7 +69,7 @@ func courseValues(c *models.Course, slug string, priv map[string]json.RawMessage
 		status = string(models.StatusDraft)
 	}
 	return []any{
-		c.ID, c.UniversityID, c.CreatedByEnterpriseID,
+		c.ID, c.UniversityID, nilIfEmpty(c.CreatedByEnterpriseID),
 		c.IsAsterconsult, c.Name, nilIfEmpty(c.Code), slug, status, c.IsOnline,
 		c.IsVerified, nilIfEmpty(c.Level), nilIfEmpty(c.LevelCode), nilIfEmpty(c.Degree), nilIfEmpty(c.Stream), nilIfEmpty(c.Faculty), nilIfEmpty(c.FacultyCode),
 		nilIfEmpty(c.Language), c.Duration, nilIfEmpty(c.DurationUnit), c.DurationMonths, nilIfEmpty(c.CoursePeriod),
@@ -507,7 +507,7 @@ func (r *CourseRepository) Update(ctx context.Context, v models.Viewer, c *model
 		set[i] = col + " = " + ph[i]
 	}
 	sql := "UPDATE course SET " + strings.Join(set, ", ") + ", updated_version = updated_version + 1, updated_at = now()" +
-		fmt.Sprintf(" WHERE course_id = $%d AND (created_by_enterprise_id = $%d OR $%d) RETURNING updated_version", idPos, ownerPos, ownerPos+1)
+		fmt.Sprintf(" WHERE course_id = $%d AND (COALESCE(created_by_enterprise_id, '') = $%d OR $%d) RETURNING updated_version", idPos, ownerPos, ownerPos+1)
 	return mapError(pgx.BeginFunc(ctx, r.pool, func(tx pgx.Tx) error {
 		old, err := pgxSnapshot(ctx, tx, "course", c.ID)
 		if err != nil {
@@ -530,7 +530,7 @@ func (r *CourseRepository) SetPrivate(ctx context.Context, v models.Viewer, id, 
 	}
 	sql := fmt.Sprintf(
 		"UPDATE course SET %s = jsonb_set(%s, ARRAY[$1], $2::jsonb, true), updated_version = updated_version + 1, updated_at = now() "+
-			"WHERE course_id = $3 AND (created_by_enterprise_id = $1 OR $4)",
+			"WHERE course_id = $3 AND (COALESCE(created_by_enterprise_id, '') = $1 OR $4)",
 		field, field,
 	)
 	return r.execAndLog(ctx, v, id, actionUpdate, sql, v.EnterpriseID, []byte(value), id, v.IsPlatform)
@@ -539,15 +539,15 @@ func (r *CourseRepository) SetPrivate(ctx context.Context, v models.Viewer, id, 
 
 func (r *CourseRepository) Publish(ctx context.Context, v models.Viewer, id string) error {
 	sql := "UPDATE course SET status = 'PUBLISHED', updated_version = updated_version + 1, updated_at = now() " +
-		"WHERE course_id = $1 AND deleted_at IS NULL AND (created_by_enterprise_id = $2 OR $3)"
+		"WHERE course_id = $1 AND deleted_at IS NULL AND (COALESCE(created_by_enterprise_id, '') = $2 OR $3)"
 	return r.execAndLog(ctx, v, id, actionUpdate, sql, id, v.EnterpriseID, v.IsPlatform)
 
 }
 
 func (r *CourseRepository) SoftDelete(ctx context.Context, v models.Viewer, id string) error {
 	sql := "UPDATE course SET deleted_at = now(), updated_version = updated_version + 1, updated_at = now() " +
-		"WHERE course_id = $1 AND created_by_enterprise_id = $2 AND deleted_at IS NULL"
-	return r.execAndLog(ctx, v, id, actionDelete, sql, id, v.EnterpriseID)
+		"WHERE course_id = $1 AND (COALESCE(created_by_enterprise_id, '') = $2 OR $3) AND deleted_at IS NULL"
+	return r.execAndLog(ctx, v, id, actionDelete, sql, id, v.EnterpriseID, v.IsPlatform)
 }
 func (r *CourseRepository) execAndLog(ctx context.Context, v models.Viewer, id, action, query string, args ...any) error {
 	return mapError(pgx.BeginFunc(ctx, r.pool, func(tx pgx.Tx) error {

@@ -21,3 +21,4 @@ export { Drawer, DrawerNav } from './Drawer';
 export type { DrawerProps } from './Drawer';
 export { Combobox } from './Combobox';
 export { DirectoryFilterBar } from './DirectoryFilterBar';
+export { ProfileMenu } from './ProfileMenu';

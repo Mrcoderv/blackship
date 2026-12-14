@@ -99,7 +99,7 @@ func (j *jsonCol[T]) Scan(src any) error {
 
 type universityModel struct {
 	ID                          string `gorm:"column:university_id;primaryKey;default:left(replace(gen_random_uuid()::text, '-', ''), 16)"`
-	CreatedByEnterpriseID       string
+	CreatedByEnterpriseID       *string
 	CreatedByEnterpriseName     string
 	CountryISO                  string
 	IsAsterconsult              bool
@@ -158,7 +158,7 @@ func (universityModel) TableName() string { return "university" }
 func toDomain(m universityModel, eid string) models.University {
 	u := models.University{
 		ID:                          m.ID,
-		CreatedByEnterpriseID:       m.CreatedByEnterpriseID,
+		CreatedByEnterpriseID:       deref(m.CreatedByEnterpriseID),
 		CreatedByEnterpriseName:     m.CreatedByEnterpriseName,
 		CountryISO:                  m.CountryISO,
 		IsAsterconsult:              m.IsAsterconsult,
@@ -226,7 +226,7 @@ func toModel(u *models.University, base universityModel, eid string) universityM
 	}
 
 	m.ID = u.ID
-	m.CreatedByEnterpriseID = u.CreatedByEnterpriseID
+	m.CreatedByEnterpriseID = nilIfEmpty(u.CreatedByEnterpriseID)
 	m.CreatedByEnterpriseName = u.CreatedByEnterpriseName
 	m.CountryISO = u.CountryISO
 	if base.ID == "" {

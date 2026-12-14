@@ -303,9 +303,13 @@ func (r *UniversityRepository) Delete(ctx context.Context, enterpriseID, id stri
 		if err != nil {
 			return err
 		}
-		res := tx.Model(&universityModel{}).
-			Where("university_id = ? AND created_by_enterprise_id = ?", id, enterpriseID).
-			Updates(map[string]any{
+		q := tx.Model(&universityModel{}).Where("university_id = ?", id)
+		if enterpriseID == "" {
+			q = q.Where("(created_by_enterprise_id IS NULL OR created_by_enterprise_id = '')")
+		} else {
+			q = q.Where("created_by_enterprise_id = ?", enterpriseID)
+		}
+		res := q.Updates(map[string]any{
 				"deleted_at":      time.Now(),
 				"updated_version": gorm.Expr("updated_version + 1"),
 			})

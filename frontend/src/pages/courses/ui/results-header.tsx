@@ -33,7 +33,7 @@ export function ResultsHeader({
             {query ? (
               <>
                 matching{' '}
-                <span className="font-semibold text-[#4F39F6]">
+                <span className="font-semibold text-brand">
                   “{query}”
                 </span>{' '}
                 {contextLabel}

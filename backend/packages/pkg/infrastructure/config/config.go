@@ -17,6 +17,7 @@ type Config struct {
 	CountryServiceURL      string   `mapstructure:"COUNTRY_SERVICE_URL"`
 	GodURL                 string   `mapstructure:"GOD_URL"`
 	CentralDirectorySecret string   `mapstructure:"CENTRAL_DIRECTORY_SECRET"`
+	GodDirectorySecret     string   `mapstructure:"GOD_DIRECTORY_SECRET"`
 	AppEnv                 string   `mapstructure:"APP_ENV"`
 	LogLevel               string   `mapstructure:"LOG_LEVEL"`
 	LogDir                 string   `mapstructure:"LOG_DIR"`
@@ -56,6 +57,7 @@ func Load() (*Config, error) {
 		CountryServiceURL:      viper.GetString("COUNTRY_SERVICE_URL"),
 		GodURL:                 viper.GetString("GOD_URL"),
 		CentralDirectorySecret: viper.GetString("CENTRAL_DIRECTORY_SECRET"),
+		GodDirectorySecret:     viper.GetString("GOD_DIRECTORY_SECRET"),
 		AppEnv:                 viper.GetString("APP_ENV"),
 		LogLevel:               viper.GetString("LOG_LEVEL"),
 		LogDir:                 viper.GetString("LOG_DIR"),

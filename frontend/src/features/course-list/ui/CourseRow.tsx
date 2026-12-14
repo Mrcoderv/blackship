@@ -29,7 +29,7 @@ export const CourseRow: React.FC<CourseRowProps> = ({
   return (
     <div className={`rounded-2xl border ${selected ? 'border-indigo-300 bg-indigo-50' : 'border-slate-200/80 bg-white'} p-5 transition-colors`}>
       <div className="flex items-start gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D0A2C] text-[11px] font-bold text-white">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-[11px] font-bold text-white">
           {course.code || course.id.slice(0, 3).toUpperCase()}
         </div>
 

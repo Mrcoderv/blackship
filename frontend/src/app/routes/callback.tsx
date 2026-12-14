@@ -24,7 +24,7 @@ function CallbackRoute() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
         <div role="status" className="flex flex-col items-center text-center">
-          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900 motion-reduce:animate-none" />
+          <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-brand motion-reduce:animate-none" />
           <p className="m-0 text-sm font-medium text-slate-600">Signing you in…</p>
         </div>
       </main>
@@ -46,7 +46,7 @@ function CallbackRoute() {
         <button
           type="button"
           onClick={() => void switchAccount()}
-          className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-lg border-0 bg-slate-900 px-5 py-2.5 font-[inherit] text-sm font-medium text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
+          className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-lg border-0 bg-brand px-5 py-2.5 font-[inherit] text-sm font-medium text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Go back to login

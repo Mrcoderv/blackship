@@ -25,7 +25,7 @@ function ValueBlock({ label, value, tone }: { label?: string; value: unknown; to
   const isObject = !empty && typeof value === 'object';
   const toneClass =
     tone === 'old'
-      ? 'border-rose-100 bg-rose-50/60 text-rose-900'
+      ? 'border-red-100 bg-red-50/60 text-red-900'
       : tone === 'new'
         ? 'border-emerald-100 bg-emerald-50/60 text-emerald-900'
         : 'border-slate-200 bg-slate-50 text-slate-800';
@@ -108,7 +108,7 @@ function Meta({ log }: { log: ActivityLog }) {
           <Link
             to="/universities/$id"
             params={{ id: log.university_id }}
-            className="text-[#4F39F6] hover:underline"
+            className="text-brand hover:underline"
           >
             {log.university_name || log.university_id}
           </Link>
@@ -202,7 +202,7 @@ export function ActivityLogDetails({ log, onClose, onPrevious, onNext }: Activit
               <Changes log={log} />
             </>
           ) : (
-            <pre className="m-0 max-h-[70vh] overflow-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-slate-100">
+            <pre className="m-0 max-h-[70vh] overflow-auto rounded-xl bg-slate-900 p-4 text-xs leading-6 text-slate-100">
               <code>{JSON.stringify(log, null, 2)}</code>
             </pre>
           )}

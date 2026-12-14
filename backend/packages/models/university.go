@@ -80,7 +80,7 @@ func NewUniversity(name, countryISO, createdBy string) (*University, error) {
 	countryISO = strings.ToUpper(strings.TrimSpace(countryISO))
 	createdBy = strings.TrimSpace(createdBy)
 
-	if name == "" || len(countryISO) != 3 || createdBy == "" || len(createdBy) > 16 {
+	if name == "" || len(countryISO) != 3 || len(createdBy) > 16 {
 		return nil, domainerror.ErrUniversityInvalidInput
 	}
 
@@ -88,6 +88,7 @@ func NewUniversity(name, countryISO, createdBy string) (*University, error) {
 		Name:                  name,
 		CountryISO:            countryISO,
 		CreatedByEnterpriseID: createdBy,
+		IsAsterconsult:        createdBy == "",
 		Status:                StatusDraft,
 		MatchVersion:          CurrentMatchVersion,
 		MatchText:             NormalizeName(name),

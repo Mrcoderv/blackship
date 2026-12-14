@@ -89,7 +89,7 @@ function InputField({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={`h-9 w-full rounded-lg border border-slate-200 bg-white pl-2.5 pr-3 text-xs font-medium text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/10 ${className}`}
+        className={`h-9 w-full rounded-lg border border-slate-200 bg-white pl-2.5 pr-3 text-xs font-medium text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/10 ${className}`}
       />
     </div>
   );
@@ -110,7 +110,7 @@ function CheckboxFilter({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-3.5 w-3.5 rounded border-slate-300 text-[#4F39F6] focus:ring-[#4F39F6]"
+        className="h-3.5 w-3.5 rounded border-slate-300 text-brand focus:ring-brand"
       />
       <span className="text-xs font-medium text-slate-700">{label}</span>
     </label>
@@ -259,7 +259,7 @@ export const CourseFilters: React.FC<CourseFiltersProps> = ({
                 value={value.query}
                 placeholder="Search courses..."
                 onChange={(e) => handleChange('query', e.target.value)}
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-2.5 pr-3 text-xs font-medium text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-[#4F39F6] focus:ring-2 focus:ring-[#4F39F6]/10"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-2.5 pr-3 text-xs font-medium text-slate-700 outline-none transition-colors hover:border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/10"
               />
             </div>
 

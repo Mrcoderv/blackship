@@ -32,20 +32,15 @@ func slugify(name string) string {
 }
 
 func validID(id string) bool { return id != "" && len(id) <= 16 }
+func optionalID(id string) bool { return len(id) <= 16 }
 
 func (s *Interactor) Create(ctx context.Context, in port.CreateInput) (*models.Course, error) {
-	// Validate is_asterconsult / created_by_enterprise_id relationship
-	isAsterconsult := in.Viewer.IsPlatform
-	if isAsterconsult {
-		// Platform users (Asterconsult) must not have enterprise ID
-		if in.Viewer.EnterpriseID != "" {
-			return nil, domainerror.ErrCourseForbidden
-		}
-	} else {
-		// Enterprise users must have valid enterprise ID
-		if !validID(in.Viewer.EnterpriseID) {
-			return nil, domainerror.ErrCourseInvalid
-		}
+	// Frontend users / platform create as Asterconsult with no enterprise id.
+	isAsterconsult := in.Viewer.IsPlatform || strings.TrimSpace(in.Viewer.EnterpriseID) == ""
+	if in.Viewer.EnterpriseID = strings.TrimSpace(in.Viewer.EnterpriseID); isAsterconsult {
+		in.Viewer.EnterpriseID = ""
+	} else if !validID(in.Viewer.EnterpriseID) {
+		return nil, domainerror.ErrCourseInvalid
 	}
 	if in.UniversityID == "" || strings.TrimSpace(in.Name) == "" {
 		return nil, domainerror.ErrCourseInvalid
@@ -145,6 +140,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 	if in.ID == "" {
 		return nil, domainerror.ErrCourseInvalid
 	}
+	if !in.Viewer.IsPlatform && !optionalID(in.Viewer.EnterpriseID) {
+		return nil, domainerror.ErrCourseForbidden
+	}
 
 	cur, err := s.repo.Get(ctx, in.Viewer, in.ID)
 	if err != nil {
@@ -152,9 +150,7 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 		return nil, err
 	}
 
-	// Ownership is determined by creator ID, since the is_asterconsult flag may
-	// already be true on an enterprise-owned record.
-	if (cur.CreatedByEnterpriseID == "") != in.Viewer.IsPlatform {
+	if !in.Viewer.IsPlatform && cur.CreatedByEnterpriseID != in.Viewer.EnterpriseID {
 		return nil, domainerror.ErrCourseForbidden
 	}
 
@@ -266,6 +262,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 }
 
 func (s *Interactor) SetPrivate(ctx context.Context, v models.Viewer, id, field string, value json.RawMessage) error {
+	if !v.IsPlatform && !validID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
+	}
 	if err := s.repo.SetPrivate(ctx, v, id, field, value); err != nil {
 		s.logger.Error("course private field update failed", "course_id", id, "error", err)
 		return err
@@ -278,6 +277,9 @@ func (s *Interactor) Publish(ctx context.Context, v models.Viewer, id string) er
 	if id == "" {
 		return domainerror.ErrCourseInvalid
 	}
+	if !v.IsPlatform && !validID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
+	}
 	if err := s.repo.Publish(ctx, v, id); err != nil {
 		s.logger.Error("course publish failed", "course_id", id, "error", err)
 		return err
@@ -289,6 +291,9 @@ func (s *Interactor) Publish(ctx context.Context, v models.Viewer, id string) er
 func (s *Interactor) Delete(ctx context.Context, v models.Viewer, id string) error {
 	if id == "" {
 		return domainerror.ErrCourseInvalid
+	}
+	if !v.IsPlatform && !optionalID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
 	}
 	if err := s.repo.SoftDelete(ctx, v, id); err != nil {
 		s.logger.Error("course delete failed", "course_id", id, "error", err)

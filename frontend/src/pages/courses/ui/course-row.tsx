@@ -49,15 +49,15 @@ function highlightMatch(text: string, query?: string): React.ReactNode {
 }
 
 const accentBorder: Record<LegacyCourseRowData['accentColor'], string> = {
-  indigo: 'border-l-[#4F39F6]',
+  indigo: 'border-l-brand',
   emerald: 'border-l-emerald-500',
-  rose: 'border-l-rose-500',
+  rose: 'border-l-red-500',
 };
 
 const accentWash: Record<LegacyCourseRowData['accentColor'], string> = {
-  indigo: 'bg-indigo-50/30 ring-[#4F39F6]/10',
+  indigo: 'bg-indigo-50/30 ring-brand/10',
   emerald: 'bg-emerald-50/25 ring-emerald-500/10',
-  rose: 'bg-rose-50/25 ring-rose-500/10',
+  rose: 'bg-red-50/25 ring-red-500/10',
 };
 
 export const CourseRow: React.FC<CourseRowProps> = ({
@@ -84,10 +84,10 @@ export const CourseRow: React.FC<CourseRowProps> = ({
           checked={selected}
           onChange={() => onToggleSelect(course.id)}
           aria-label={`Select ${course.title} for comparison`}
-          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#4F39F6] sm:mt-0"
+          className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-brand sm:mt-0"
         />
 
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0D0A2C] text-[11px] font-bold tracking-tight text-white shadow-sm">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-[11px] font-bold tracking-tight text-white shadow-sm">
           {course.monogram}
         </div>
 
@@ -156,7 +156,7 @@ export const CourseRow: React.FC<CourseRowProps> = ({
           >
             <Bookmark
               aria-hidden="true"
-              className={`h-3.5 w-3.5 ${saved ? 'fill-[#4F39F6] text-[#4F39F6]' : ''}`}
+              className={`h-3.5 w-3.5 ${saved ? 'fill-brand text-brand' : ''}`}
             />
           </Button>
           <Button
