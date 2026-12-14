@@ -39,7 +39,7 @@ export function Header() {
                         to="/"
                         className="inline-flex items-center gap-2 font-semibold tracking-[-0.01em] text-slate-900 no-underline hover:text-slate-700"
                     >
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-sm font-bold text-white">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white">
                             CD
                         </span>
                         <span className="hidden items-baseline gap-[0.4rem] sm:inline-flex">
@@ -50,21 +50,21 @@ export function Header() {
                     <nav className="flex items-center gap-0.5 sm:gap-1">
                         <Link
                             to="/universities"
-                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-slate-100 [&.active]:text-slate-900 sm:px-3 sm:text-sm"
+                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-brand-tint [&.active]:text-indigo-700 sm:px-3 sm:text-sm"
                             activeOptions={{ exact: false }}
                         >
                             Universities
                         </Link>
                         <Link
                             to="/courses"
-                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-slate-100 [&.active]:text-slate-900 sm:px-3 sm:text-sm"
+                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-brand-tint [&.active]:text-indigo-700 sm:px-3 sm:text-sm"
                             activeOptions={{ exact: false }}
                         >
                             Courses
                         </Link>
                         <Link
                             to="/activity-logs"
-                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-slate-100 [&.active]:text-slate-900 sm:px-3 sm:text-sm"
+                            className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 no-underline transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 [&.active]:bg-brand-tint [&.active]:text-indigo-700 sm:px-3 sm:text-sm"
                             activeOptions={{ exact: false }}
                         >
                             Activity logs

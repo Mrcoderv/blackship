@@ -148,7 +148,7 @@ export function UniversitiesPage() {
       cell: (university) => {
         const partner = partnerName(university);
         return partner ? (
-          <Badge variant="primary" dotColor="#6366f1">
+          <Badge variant="primary" dotColor="#4f46e5">
             {partner}
           </Badge>
         ) : (
@@ -219,7 +219,7 @@ export function UniversitiesPage() {
               <GraduationCap className="h-4 w-4" aria-hidden="true" /> Directory
               management
             </p>
-            <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Universities
             </h1>
             <p className="mb-0 mt-2 max-w-2xl text-sm text-slate-500">
@@ -290,10 +290,10 @@ export function UniversitiesPage() {
           </div>
         ) : universitiesQuery.isError ? (
           <div
-            className="rounded-xl border border-rose-200 bg-white px-6 py-12 text-center"
+            className="rounded-xl border border-red-200 bg-white px-6 py-12 text-center"
             role="alert"
           >
-            <p className="m-0 text-sm font-semibold text-rose-700">
+            <p className="m-0 text-sm font-semibold text-red-700">
               Unable to load universities
             </p>
             <p className="mb-4 mt-2 text-sm text-slate-500">{errorMessage}</p>
@@ -351,7 +351,7 @@ export function UniversitiesPage() {
                 {selected.status || "Unknown"}
               </Badge>
               {partnerName(selected) ? (
-                <Badge variant="primary" dotColor="#6366f1">
+                <Badge variant="primary" dotColor="#4f46e5">
                   {partnerName(selected)}
                 </Badge>
               ) : null}

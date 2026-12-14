@@ -44,43 +44,43 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
   return (
     <section
       aria-labelledby="courses-hero-title"
-      className="relative overflow-hidden rounded-[22px] bg-[#0D0A2C] px-6 py-8 text-white shadow-[0_18px_48px_rgb(13_10_44_/_0.16)] sm:px-10 sm:py-10 lg:px-12"
+      className="relative overflow-hidden rounded-[22px] border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-10 sm:py-10 lg:px-12"
     >
       {/* Subtle circular watermarks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 -top-36 h-[420px] w-[420px] rounded-full border-[36px] border-white/[0.035]"
+        className="pointer-events-none absolute -right-28 -top-36 h-[420px] w-[420px] rounded-full border-[36px] border-slate-50"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-4 top-14 h-[250px] w-[250px] rounded-full border border-white/[0.06]"
+        className="pointer-events-none absolute -right-4 top-14 h-[250px] w-[250px] rounded-full border border-slate-100"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 right-28 h-[340px] w-[340px] rounded-full bg-indigo-500/[0.09] blur-2xl"
+        className="pointer-events-none absolute -bottom-40 right-28 h-[340px] w-[340px] rounded-full bg-brand-tint blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[36%] top-10 h-1.5 w-1.5 rounded-full bg-indigo-300/30"
+        className="pointer-events-none absolute right-[36%] top-10 h-1.5 w-1.5 rounded-full bg-indigo-200"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 right-[18%] h-2 w-2 rounded-full bg-violet-300/20"
+        className="pointer-events-none absolute bottom-12 right-[18%] h-2 w-2 rounded-full bg-slate-200"
       />
 
       <div className="relative z-10 max-w-[880px]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-300/85">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
           Directory <span aria-hidden="true">·</span> Courses
         </p>
 
         <h1
           id="courses-hero-title"
-          className="mt-2 max-w-2xl text-[1.7rem] font-bold leading-tight tracking-[-0.03em] text-white sm:text-[2.35rem]"
+          className="mt-2 max-w-2xl text-[1.7rem] font-bold leading-tight tracking-[-0.03em] text-slate-900 sm:text-[2.35rem]"
         >
           Find the right program, then compare.
         </h1>
 
-        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-indigo-100/75 sm:text-[15px]">
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-[15px]">
           Search {totalCoursesCount.toLocaleString()} courses by subject, level or
           university. Tick two or more to compare tuition and intakes side by
           side.
@@ -89,12 +89,12 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
         <form
           onSubmit={handleFormSubmit}
           role="search"
-          className="mt-6 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-[0_16px_38px_rgb(4_2_25_/_0.22)] sm:flex-row sm:items-center"
+          className="mt-6 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:flex-row sm:items-center"
         >
           <div
             role="tablist"
             aria-label="Directory type"
-            className="inline-flex shrink-0 items-center rounded-xl bg-[#F1F2F8] p-1"
+            className="inline-flex shrink-0 items-center rounded-xl bg-slate-100 p-1"
           >
             <button
               type="button"
@@ -104,7 +104,7 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
               className={[
                 'cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm',
                 scope === 'universities'
-                  ? 'bg-[#0D0A2C] text-white shadow-sm'
+                  ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-500 hover:text-slate-900',
               ].join(' ')}
             >
@@ -118,7 +118,7 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
               className={[
                 'cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-sm',
                 scope === 'courses'
-                  ? 'bg-[#0D0A2C] text-white shadow-sm'
+                  ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-500 hover:text-slate-900',
               ].join(' ')}
             >
@@ -170,7 +170,7 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
         </form>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs text-indigo-200/65">
+          <span className="mr-1 text-xs text-slate-500">
             Popular subjects
           </span>
           {popularSubjects.map((subject) => {
@@ -191,8 +191,8 @@ export const CourseSearchBar: React.FC<CourseSearchBarProps> = ({
                 className={[
                   'cursor-pointer rounded-full border px-3.5 py-1 text-xs font-medium transition-colors',
                   isActive
-                    ? 'border-white bg-white text-[#0D0A2C] shadow-xs'
-                    : 'border-white/20 bg-white/[0.04] text-indigo-100 hover:border-white/40 hover:bg-white/10',
+                    ? 'border-brand bg-brand text-white shadow-sm'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50',
                 ].join(' ')}
               >
                 {subject}

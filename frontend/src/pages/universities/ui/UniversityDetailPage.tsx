@@ -65,7 +65,7 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
         {universityQuery.isPending ? (
           <div className="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center text-sm text-slate-500" role="status">Loading university details…</div>
         ) : universityQuery.isError || !university ? (
-          <div className="rounded-xl border border-rose-200 bg-white px-6 py-12 text-center" role="alert">
+          <div className="rounded-xl border border-red-200 bg-white px-6 py-12 text-center" role="alert">
             <h1 className="m-0 text-lg font-semibold text-slate-900">Unable to load university</h1>
             <p className="mb-0 mt-2 text-sm text-slate-500">{universityErrorMessage(universityQuery.error)}</p>
           </div>
@@ -74,12 +74,12 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
             <header className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">University details</p>
-                <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{university.name}</h1>
+                <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{university.name}</h1>
                 <p className="mb-0 mt-2 text-sm text-slate-500">{university.slug} · {countryLabel}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Badge variant={statusVariant(university.status)}>{university.status || 'Unknown'}</Badge>
-                {partner ? <Badge variant="primary" dotColor="#6366f1">{partner}</Badge> : null}
+                {partner ? <Badge variant="primary" dotColor="#4f46e5">{partner}</Badge> : null}
                 <Badge variant="outline">Updated {formatDateTime(university.updated_at)}</Badge>
               </div>
             </header>
@@ -124,7 +124,7 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
               {coursesQuery.isPending ? (
                 <div className="px-5 py-10 text-center text-sm text-slate-500" role="status">Loading associated courses…</div>
               ) : coursesQuery.isError ? (
-                <div className="px-5 py-10 text-center text-sm text-rose-700" role="alert">{coursesQuery.error instanceof Error ? coursesQuery.error.message : 'Associated courses could not be loaded.'}</div>
+                <div className="px-5 py-10 text-center text-sm text-red-700" role="alert">{coursesQuery.error instanceof Error ? coursesQuery.error.message : 'Associated courses could not be loaded.'}</div>
               ) : coursesQuery.data?.length ? (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[900px] border-collapse text-left text-sm">
@@ -140,7 +140,7 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
                             <td className="px-5 py-4 font-semibold text-slate-900">{course.title || 'Untitled course'}</td>
                             <td className="px-4 py-4 text-xs text-slate-500">{course.id}</td>
                             <td className="px-4 py-4 text-slate-600">{course.level || course.degree || course.stream || '—'}</td>
-                            <td className="px-4 py-4">{partnerName ? <Badge variant="primary" dotColor="#6366f1">{partnerName}</Badge> : <span className="text-slate-400">—</span>}</td>
+                            <td className="px-4 py-4">{partnerName ? <Badge variant="primary" dotColor="#4f46e5">{partnerName}</Badge> : <span className="text-slate-400">—</span>}</td>
                             <td className="px-4 py-4">{version ? <Badge variant="outline">v{version}</Badge> : <span className="text-slate-400">—</span>}</td>
                             <td className="px-4 py-4 text-slate-600">{formatDateTime(course.updated_at)}</td>
                             <td className="px-4 py-4"><Badge variant={statusVariant(course.status)}>{course.status || 'Unknown'}</Badge></td>

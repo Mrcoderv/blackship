@@ -202,7 +202,7 @@ export const CoursesPage: React.FC = () => {
   }, [filters]);
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] pb-28">
+    <div className="min-h-screen bg-canvas pb-28">
       <div className="mx-auto max-w-[1180px] px-4 pt-6 sm:px-6 lg:px-8">
         <CourseSearchBar
           scope={scope}
@@ -282,7 +282,7 @@ export const CoursesPage: React.FC = () => {
               </div>
             ) : (
               <div className="mt-4 rounded-2xl border border-slate-200/90 bg-white p-10 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-[#4F39F6]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-brand">
                   <GraduationCap aria-hidden="true" className="h-6 w-6" />
                 </div>
                 <p className="mt-4 text-sm font-semibold text-slate-900">
@@ -329,7 +329,7 @@ export const CoursesPage: React.FC = () => {
 
         {selectedCourses.length > 0 ? (
           <div className="fixed inset-x-0 bottom-4 z-40 px-4">
-            <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0D0A2C] px-3.5 py-3 text-white shadow-[0_16px_48px_rgb(13_10_44_/_0.28)] sm:px-4">
+            <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 px-3.5 py-3 text-white shadow-[0_16px_48px_rgb(13_10_44_/_0.28)] sm:px-4">
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
                 {selectedCourses.map((course) => (
                   <span

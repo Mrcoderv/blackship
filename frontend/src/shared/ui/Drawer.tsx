@@ -79,7 +79,7 @@ export function Drawer({
             ref={closeRef}
             onClick={onClose}
             aria-label="Close details"
-            className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6]/40"
+            className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -94,7 +94,7 @@ export function Drawer({
 }
 
 const navButtonClass =
-  'grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6]/40 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
+  'grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
 
 /** Up/down arrows for stepping through the rows of the table behind the drawer. */
 export function DrawerNav({

@@ -180,6 +180,7 @@ export function statusVariant(status?: string): 'success' | 'warning' | 'danger'
   const normalized = status?.toLowerCase();
   if (normalized === 'published' || normalized === 'active') return 'success';
   if (normalized === 'draft' || normalized === 'pending') return 'warning';
-  if (normalized === 'inactive' || normalized === 'archived' || normalized === 'rejected') return 'danger';
+  if (normalized === 'rejected') return 'danger';
+  if (normalized === 'inactive' || normalized === 'archived') return 'neutral';
   return 'neutral';
 }

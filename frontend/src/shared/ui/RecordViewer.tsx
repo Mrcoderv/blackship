@@ -117,7 +117,7 @@ export function RecordViewer({ record, simpleContent }: RecordViewerProps) {
           {simpleContent}
         </div>
       ) : (
-        <pre className="m-0 max-h-[72vh] overflow-auto bg-slate-950 p-4 text-xs leading-6 text-slate-100 sm:p-6">
+        <pre className="m-0 max-h-[72vh] overflow-auto bg-slate-900 p-4 text-xs leading-6 text-slate-100 sm:p-6">
           <code>{JSON.stringify(record, null, 2) ?? 'null'}</code>
         </pre>
       )}

@@ -4,9 +4,9 @@ import { RecordFields } from '@/shared/ui/RecordViewer';
 
 export const drawerLinkClass = {
   primary:
-    'inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#4F39F6] px-4 text-sm font-medium text-white no-underline shadow-sm transition-colors hover:bg-[#432EE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6]/40 focus-visible:ring-offset-2',
+    'inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-white no-underline shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
   secondary:
-    'inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 no-underline transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6]/40 focus-visible:ring-offset-2',
+    'inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 no-underline transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
 };
 
 export type RecordHighlight = { label: string; value: ReactNode };
@@ -92,7 +92,7 @@ export function RecordDrawer({
             Loading full {recordLabel}…
           </p>
         ) : error ? (
-          <p className="m-0 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
+          <p className="m-0 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
             The full {recordLabel} could not be loaded: {error}
           </p>
         ) : record !== undefined ? (
@@ -118,7 +118,7 @@ export function RecordDrawer({
             ) : view === 'simple' ? (
               <RecordFields record={record} columns={1} />
             ) : (
-              <pre className="m-0 max-h-[70vh] overflow-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-slate-100">
+              <pre className="m-0 max-h-[70vh] overflow-auto rounded-xl bg-slate-900 p-4 text-xs leading-6 text-slate-100">
                 <code>{JSON.stringify(record, null, 2)}</code>
               </pre>
             )}

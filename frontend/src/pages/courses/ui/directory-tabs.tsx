@@ -26,7 +26,7 @@ export function DirectoryTabs() {
               {tab.label}
               <span
                 className={`rounded-[20px] px-[7px] py-[3px] text-[11px] font-semibold ${
-                  isActive ? "bg-brand-tint text-brand" : "bg-[#f1f3f6] text-muted"
+                  isActive ? "bg-brand-tint text-brand" : "bg-slate-100 text-muted"
                 }`}
               >
                 {tab.count.toLocaleString("en-US")}
@@ -36,7 +36,7 @@ export function DirectoryTabs() {
         })}
       </div>
       <button
-        className="inline-flex min-h-10 items-center gap-2 border-0 bg-transparent p-0 text-[13px] font-semibold text-[#555d6c] cursor-pointer whitespace-nowrap max-[700px]:gap-[5px] max-[700px]:text-[11px]"
+        className="inline-flex min-h-10 items-center gap-2 border-0 bg-transparent p-0 text-[13px] font-semibold text-slate-600 cursor-pointer whitespace-nowrap max-[700px]:gap-[5px] max-[700px]:text-[11px]"
         type="button"
       >
         <svg

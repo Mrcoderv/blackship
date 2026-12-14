@@ -21,7 +21,7 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#4F39F6] text-white shadow-sm hover:bg-[#432EE0] active:bg-[#3825C4]',
+    'bg-brand text-white shadow-sm hover:bg-brand-hover active:bg-indigo-800',
   secondary:
     'bg-slate-900 text-white shadow-sm hover:bg-slate-800 active:bg-slate-950',
   outline:
@@ -29,7 +29,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   ghost:
     'bg-transparent text-slate-700 hover:bg-slate-100 active:bg-slate-200',
   soft:
-    'border border-indigo-100 bg-indigo-50/80 text-[#4F39F6] hover:border-indigo-200 hover:bg-indigo-100/80 active:bg-indigo-100',
+    'border border-indigo-100 bg-brand-tint text-brand hover:border-indigo-200 hover:bg-indigo-100/80 active:bg-indigo-100',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -65,7 +65,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         className={[
           'inline-flex cursor-pointer items-center justify-center whitespace-nowrap font-medium transition-colors',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F39F6]/40 focus-visible:ring-offset-2',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2',
           'disabled:pointer-events-none disabled:opacity-50',
           variantClasses[variant],
           sizeClasses[size],

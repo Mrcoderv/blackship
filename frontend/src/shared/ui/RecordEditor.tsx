@@ -99,11 +99,11 @@ function ResponseView({ result }: { result: ApiResult | null }) {
     <section aria-label="Response" role="status">
       <p className="m-0 mb-2 flex items-center gap-2 text-xs font-semibold text-slate-700">
         Response
-        <span className={`rounded px-2 py-0.5 font-mono ${result.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+        <span className={`rounded px-2 py-0.5 font-mono ${result.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
           {result.status ?? 'No response'}
         </span>
       </p>
-      <pre className="m-0 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-slate-950 p-4 text-xs leading-6 text-slate-100">
+      <pre className="m-0 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-slate-900 p-4 text-xs leading-6 text-slate-100">
         <code>{typeof result.body === 'string' ? result.body : pretty(result.body)}</code>
       </pre>
     </section>
@@ -143,10 +143,10 @@ export function UpdatePanel({ recordLabel, actor, path, initialBody, fields, onS
           spellCheck={false}
           aria-invalid={Boolean(parsed.error)}
           rows={16}
-          className="block w-full resize-y rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs leading-6 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-300"
+          className="block w-full resize-y rounded-xl border border-slate-800 bg-slate-900 p-4 font-mono text-xs leading-6 text-slate-100 outline-none focus:ring-2 focus:ring-indigo-300"
         />
         {parsed.error ? (
-          <p className="m-0 mt-1.5 text-xs text-rose-700" role="alert">
+          <p className="m-0 mt-1.5 text-xs text-red-700" role="alert">
             {parsed.error}
           </p>
         ) : null}
@@ -189,7 +189,7 @@ export function DeletePanel({ recordLabel, actor, path, body, confirmText, onDel
         It is removed from the directory.
       </p>
       {body ? (
-        <pre className="m-0 overflow-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-slate-100">
+        <pre className="m-0 overflow-auto rounded-xl bg-slate-900 p-4 text-xs leading-6 text-slate-100">
           <code>{pretty(body)}</code>
         </pre>
       ) : null}
@@ -201,11 +201,11 @@ export function DeletePanel({ recordLabel, actor, path, body, confirmText, onDel
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
         autoComplete="off"
-        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
       />
       <RecordedAs actor={actor} />
       <Button
-        className="self-start bg-rose-600! hover:bg-rose-700!"
+        className="self-start bg-red-600! hover:bg-red-700!"
         loading={sending}
         disabled={typed.trim() !== confirmText.trim() || result?.ok}
         leftIcon={<Trash2 className="h-4 w-4" />}

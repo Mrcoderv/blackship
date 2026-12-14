@@ -111,7 +111,7 @@ export function ActivityLogsPage() {
         return (
           <p className="m-0 min-w-64 max-w-[32rem] text-slate-700">
             <span className="font-semibold text-slate-900">{s.actor}</span>{' '}
-            <span className="text-[#4F39F6]">{s.verb}</span>{' '}
+            <span className="text-brand">{s.verb}</span>{' '}
             <span className="font-semibold text-slate-900">{s.object}</span>
             {s.detail ? (
               <span>
@@ -152,7 +152,7 @@ export function ActivityLogsPage() {
             <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
               <Activity className="h-4 w-4" aria-hidden="true" /> Directory management
             </p>
-            <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Activity logs
             </h1>
             <p className="mb-0 mt-2 max-w-2xl text-sm text-slate-500">
@@ -247,8 +247,8 @@ export function ActivityLogsPage() {
             Loading activity…
           </div>
         ) : logsQuery.isError ? (
-          <div className="rounded-xl border border-rose-200 bg-white px-6 py-12 text-center" role="alert">
-            <p className="m-0 text-sm font-semibold text-rose-700">Unable to load activity</p>
+          <div className="rounded-xl border border-red-200 bg-white px-6 py-12 text-center" role="alert">
+            <p className="m-0 text-sm font-semibold text-red-700">Unable to load activity</p>
             <p className="mb-4 mt-2 text-sm text-slate-500">{logsQuery.error.message}</p>
             <Button variant="secondary" onClick={() => void logsQuery.refetch()}>
               Try again

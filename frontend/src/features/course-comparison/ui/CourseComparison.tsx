@@ -116,7 +116,7 @@ export const CourseComparison: React.FC<CourseComparisonProps> = ({
                     className="border-b border-slate-100 px-5 py-4 align-top"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0D0A2C] text-[9px] font-bold text-white">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-[9px] font-bold text-white">
                         {course.code || course.id.slice(0, 3).toUpperCase()}
                       </span>
                       <span className="text-xs font-bold leading-snug text-slate-900">

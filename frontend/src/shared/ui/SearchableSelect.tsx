@@ -164,7 +164,7 @@ export function SearchableSelect({
           aria-expanded={isOpen}
           aria-haspopup="listbox"
           aria-label={`${label}: ${selectedOption?.label || placeholder}`}
-          className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-[10px] rounded-[7px] border border-line bg-white px-[11px] text-left text-xs text-[#555d6c] font-[inherit]"
+          className="flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-[10px] rounded-[7px] border border-line bg-white px-[11px] text-left text-xs text-slate-600 font-[inherit]"
           disabled={disabled}
           onClick={() => {
             if (disabled) return;
@@ -191,7 +191,7 @@ export function SearchableSelect({
         {clearable && value && (
           <button
             aria-label={`Clear ${label}`}
-            className="absolute top-1/2 right-[27px] grid h-5 w-5 -translate-y-1/2 cursor-pointer place-items-center rounded border-0 bg-transparent p-0 text-slate-500 hover:bg-[#f0f3ff] hover:text-brand"
+            className="absolute top-1/2 right-[27px] grid h-5 w-5 -translate-y-1/2 cursor-pointer place-items-center rounded border-0 bg-transparent p-0 text-slate-500 hover:bg-brand-tint hover:text-brand"
             onClick={() => selectOption("")}
             title={`Clear ${label}`}
             type="button"
@@ -204,11 +204,11 @@ export function SearchableSelect({
       </div>
       {isOpen && (
         <div className="absolute top-[calc(100%+6px)] left-0 z-30 w-[min(290px,calc(100vw_-_32px))] rounded-[9px] border border-line bg-white p-3 shadow-[0_12px_30px_rgb(26_47_79_/_0.14)]">
-          <p className="m-0 mb-[10px] text-[13px] font-[650] text-[#293951]">Select {label}</p>
-          <label className="flex min-h-[38px] items-center gap-2 rounded-[7px] border border-[#e0e6ef] px-[9px] text-[#8190a4]" htmlFor={searchInputId}>
+          <p className="m-0 mb-[10px] text-[13px] font-[650] text-slate-800">Select {label}</p>
+          <label className="flex min-h-[38px] items-center gap-2 rounded-[7px] border border-slate-200 px-[9px] text-slate-400" htmlFor={searchInputId}>
             <span aria-hidden="true">⌕</span>
             <input
-              className="w-full min-w-0 border-0 text-xs text-[#293951] outline-0 font-[inherit]"
+              className="w-full min-w-0 border-0 text-xs text-slate-800 outline-0 font-[inherit]"
               aria-activedescendant={filteredOptions[activeIndex] ? `${listboxId}-${activeIndex}` : undefined}
               aria-label={searchPlaceholder}
               autoComplete="off"
@@ -240,7 +240,7 @@ export function SearchableSelect({
             <li role="presentation">
               <button
                 aria-selected={!value}
-                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2 py-[9px] text-left text-xs text-[#536177] font-[inherit] hover:bg-[#f0f3ff] hover:text-brand aria-selected:bg-[#f0f3ff] aria-selected:text-brand"
+                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2 py-[9px] text-left text-xs text-slate-600 font-[inherit] hover:bg-brand-tint hover:text-brand aria-selected:bg-brand-tint aria-selected:text-brand"
                 onClick={() => selectOption("")}
                 role="option"
                 type="button"
@@ -254,7 +254,7 @@ export function SearchableSelect({
                 <li key={option.value} role="presentation">
                   <button
                     aria-selected={isSelected}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2 py-[9px] text-left text-xs text-[#536177] font-[inherit] hover:bg-[#f0f3ff] hover:text-brand aria-selected:bg-[#f0f3ff] aria-selected:text-brand [&.is-active]:bg-[#f0f3ff] [&.is-active]:text-brand${activeIndex === index ? " is-active" : ""}`}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2 py-[9px] text-left text-xs text-slate-600 font-[inherit] hover:bg-brand-tint hover:text-brand aria-selected:bg-brand-tint aria-selected:text-brand [&.is-active]:bg-brand-tint [&.is-active]:text-brand${activeIndex === index ? " is-active" : ""}`}
                     id={`${listboxId}-${index}`}
                     onClick={() => selectOption(isSelected ? "" : option.value)}
                     ref={(element) => { optionRefs.current[index] = element; }}
@@ -272,13 +272,13 @@ export function SearchableSelect({
               );
             })}
             {showLoading && (
-              <li className="px-2 py-[10px] text-xs text-[#748197]" role="presentation">Loading...</li>
+              <li className="px-2 py-[10px] text-xs text-slate-500" role="presentation">Loading...</li>
             )}
             {!showLoading && isFetchingNextPage && (
-              <li className="px-2 py-[10px] text-xs text-[#748197]" role="presentation">Loading more...</li>
+              <li className="px-2 py-[10px] text-xs text-slate-500" role="presentation">Loading more...</li>
             )}
             {!showLoading && !isFetchingNextPage && !filteredOptions.length && (
-              <li className="px-2 py-[10px] text-xs text-[#748197]" role="presentation">
+              <li className="px-2 py-[10px] text-xs text-slate-500" role="presentation">
                 {emptyMessage ?? `No ${label.toLowerCase()} found.`}
               </li>
             )}
