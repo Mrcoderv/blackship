@@ -27,7 +27,7 @@ const courseSelectColumns = "c.course_id, c.university_id, c.created_by_enterpri
 type courseRow struct {
 	CourseID               string
 	UniversityID           string
-	CreatedByEnterpriseID  string
+	CreatedByEnterpriseID  *string
 	IsAsterconsult         bool
 	CourseName             string
 	CourseCode             *string
@@ -230,7 +230,7 @@ func privateInsertValues(c *models.Course, provided map[string]json.RawMessage) 
 }
 
 func (r courseRow) toDomain(v models.Viewer) (models.Course, error) {
-	private, err := r.private().viewerValues(v, r.CreatedByEnterpriseID)
+	private, err := r.private().viewerValues(v, deref(r.CreatedByEnterpriseID))
 	if err != nil {
 		return models.Course{}, err
 	}
@@ -238,7 +238,7 @@ func (r courseRow) toDomain(v models.Viewer) (models.Course, error) {
 	return models.Course{
 		ID:                    r.CourseID,
 		UniversityID:          r.UniversityID,
-		CreatedByEnterpriseID: r.CreatedByEnterpriseID,
+		CreatedByEnterpriseID: deref(r.CreatedByEnterpriseID),
 		UpdatedVersion:        r.UpdatedVersion,
 		IsAsterconsult:        r.IsAsterconsult,
 		Name:                  r.CourseName,
