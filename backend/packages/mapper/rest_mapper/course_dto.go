@@ -188,25 +188,26 @@ type PreflightOutput struct {
 }
 
 type CreateCourseBody struct {
-	UniversityID     string   `json:"university_id" minLength:"1" maxLength:"16" doc:"Owning university"`
-	Name             string   `json:"title" minLength:"1" maxLength:"255" doc:"Course name"`
-	Code             string   `json:"code,omitempty" maxLength:"100"`
-	IsOnline         bool     `json:"is_online,omitempty"`
-	Level            string   `json:"level,omitempty"`
-	LevelCode        string   `json:"level_code,omitempty"`
-	Degree           string   `json:"degree,omitempty"`
-	Stream           string   `json:"stream,omitempty"`
-	Faculty          string   `json:"faculty,omitempty"`
-	FacultyCode      string   `json:"faculty_code,omitempty"`
-	Language         string   `json:"language,omitempty"`
-	Duration         *int     `json:"duration,omitempty"`
-	DurationUnit     string   `json:"duration_unit,omitempty"`
-	DurationMonths   *int16   `json:"duration_months,omitempty"`
-	CoursePeriod     string   `json:"course_period,omitempty"`
-	Interview        bool     `json:"interview_required,omitempty"`
-	IntakeMonths     []string `json:"intakes,omitempty"`
-	FeeCurrency      string   `json:"fee_currency,omitempty"`
-	CountryServiceID string   `json:"country_service_id,omitempty"`
+	UniversityID     string     `json:"university_id" minLength:"1" maxLength:"16" doc:"Owning university"`
+	Name             string     `json:"title" minLength:"1" maxLength:"255" doc:"Course name"`
+	Code             string     `json:"code,omitempty" maxLength:"100"`
+	IsOnline         bool       `json:"is_online,omitempty"`
+	Level            string     `json:"level,omitempty"`
+	LevelCode        string     `json:"level_code,omitempty"`
+	Degree           string     `json:"degree,omitempty"`
+	Stream           string     `json:"stream,omitempty"`
+	Faculty          string     `json:"faculty,omitempty"`
+	FacultyCode      string     `json:"faculty_code,omitempty"`
+	Language         string     `json:"language,omitempty"`
+	Duration         *int       `json:"duration,omitempty"`
+	DurationUnit     string     `json:"duration_unit,omitempty"`
+	DurationMonths   *int16     `json:"duration_months,omitempty"`
+	CoursePeriod     string     `json:"course_period,omitempty"`
+	Interview        bool       `json:"interview_required,omitempty"`
+	IntakeMonths     []string   `json:"intakes,omitempty"`
+	FeeCurrency      string     `json:"fee_currency,omitempty"`
+	CountryServiceID string     `json:"country_service_id,omitempty"`
+	StartDate        *time.Time `json:"start_date,omitempty"`
 
 	BasicCourseDetails json.RawMessage `json:"basic_course_details,omitempty"`
 	Info               json.RawMessage `json:"info,omitempty"`
@@ -225,24 +226,25 @@ type CreateCourseBody struct {
 
 // UpdateCourseBody: a field that is left out is left unchanged.
 type UpdateCourseBody struct {
-	Name           *string   `json:"title,omitempty" minLength:"1" maxLength:"255"`
-	Code           *string   `json:"code,omitempty" maxLength:"100"`
-	IsOnline       *bool     `json:"is_online,omitempty"`
-	Level          *string   `json:"level,omitempty"`
-	LevelCode      *string   `json:"level_code,omitempty"`
-	Degree         *string   `json:"degree,omitempty"`
-	Stream         *string   `json:"stream,omitempty"`
-	Faculty        *string   `json:"faculty,omitempty"`
-	FacultyCode    *string   `json:"faculty_code,omitempty"`
-	Language       *string   `json:"language,omitempty"`
-	Duration       *int      `json:"duration,omitempty"`
-	DurationUnit   *string   `json:"duration_unit,omitempty"`
-	DurationMonths *int16    `json:"duration_months,omitempty"`
-	CoursePeriod   *string   `json:"course_period,omitempty"`
-	Interview      *bool     `json:"interview_required,omitempty"`
-	IntakeMonths   *[]string `json:"intakes,omitempty"`
-	FeeCurrency    *string   `json:"fee_currency,omitempty"`
-	Status         *string   `json:"status,omitempty" enum:"DRAFT,PUBLISHED"`
+	Name           *string    `json:"title,omitempty" minLength:"1" maxLength:"255"`
+	Code           *string    `json:"code,omitempty" maxLength:"100"`
+	IsOnline       *bool      `json:"is_online,omitempty"`
+	Level          *string    `json:"level,omitempty"`
+	LevelCode      *string    `json:"level_code,omitempty"`
+	Degree         *string    `json:"degree,omitempty"`
+	Stream         *string    `json:"stream,omitempty"`
+	Faculty        *string    `json:"faculty,omitempty"`
+	FacultyCode    *string    `json:"faculty_code,omitempty"`
+	Language       *string    `json:"language,omitempty"`
+	Duration       *int       `json:"duration,omitempty"`
+	DurationUnit   *string    `json:"duration_unit,omitempty"`
+	DurationMonths *int16     `json:"duration_months,omitempty"`
+	CoursePeriod   *string    `json:"course_period,omitempty"`
+	Interview      *bool      `json:"interview_required,omitempty"`
+	IntakeMonths   *[]string  `json:"intakes,omitempty"`
+	FeeCurrency    *string    `json:"fee_currency,omitempty"`
+	Status         *string    `json:"status,omitempty" enum:"DRAFT,PUBLISHED"`
+	StartDate      *time.Time `json:"start_date,omitempty"`
 
 	BasicCourseDetails json.RawMessage `json:"basic_course_details,omitempty"`
 	Info               json.RawMessage `json:"info,omitempty"`
