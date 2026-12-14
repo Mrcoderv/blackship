@@ -16,6 +16,8 @@ import (
 
 const signinPath = "/api/v1/signin"
 
+const GodSyncPath = "/api/v1/internal/enterprise"
+
 func NewClient(cfg *config.Config) *casdoorsdk.Client {
 	return casdoorsdk.NewClient(
 		cfg.CasdoorEndpoint,
@@ -35,7 +37,7 @@ func Handler(client *casdoorsdk.Client, group string, mux *http.ServeMux, crm *C
 			crm.serveCrm(w, r, mux)
 			return
 		}
-		if r.URL.Path != signinPath {
+		if r.URL.Path != signinPath && r.URL.Path != GodSyncPath {
 			token, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 			if !ok {
 				http.Error(w, "unauthorized", http.StatusUnauthorized)
