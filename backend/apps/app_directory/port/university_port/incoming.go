@@ -9,6 +9,7 @@ import (
 // CreateInput is everything needed to create a university.
 type CreateInput struct {
 	EnterpriseID            string
+	IsPlatform              bool
 	CreatedByEnterpriseName string
 	Name                    string
 	CountryISO              string

@@ -145,6 +145,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 	if in.ID == "" {
 		return nil, domainerror.ErrCourseInvalid
 	}
+	if !in.Viewer.IsPlatform && !validID(in.Viewer.EnterpriseID) {
+		return nil, domainerror.ErrCourseForbidden
+	}
 
 	cur, err := s.repo.Get(ctx, in.Viewer, in.ID)
 	if err != nil {
@@ -152,9 +155,7 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 		return nil, err
 	}
 
-	// Ownership is determined by creator ID, since the is_asterconsult flag may
-	// already be true on an enterprise-owned record.
-	if (cur.CreatedByEnterpriseID == "") != in.Viewer.IsPlatform {
+	if !in.Viewer.IsPlatform && cur.CreatedByEnterpriseID != in.Viewer.EnterpriseID {
 		return nil, domainerror.ErrCourseForbidden
 	}
 
@@ -266,6 +267,9 @@ func (s *Interactor) Update(ctx context.Context, in port.UpdateInput) (*models.C
 }
 
 func (s *Interactor) SetPrivate(ctx context.Context, v models.Viewer, id, field string, value json.RawMessage) error {
+	if !v.IsPlatform && !validID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
+	}
 	if err := s.repo.SetPrivate(ctx, v, id, field, value); err != nil {
 		s.logger.Error("course private field update failed", "course_id", id, "error", err)
 		return err
@@ -278,6 +282,9 @@ func (s *Interactor) Publish(ctx context.Context, v models.Viewer, id string) er
 	if id == "" {
 		return domainerror.ErrCourseInvalid
 	}
+	if !v.IsPlatform && !validID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
+	}
 	if err := s.repo.Publish(ctx, v, id); err != nil {
 		s.logger.Error("course publish failed", "course_id", id, "error", err)
 		return err
@@ -289,6 +296,9 @@ func (s *Interactor) Publish(ctx context.Context, v models.Viewer, id string) er
 func (s *Interactor) Delete(ctx context.Context, v models.Viewer, id string) error {
 	if id == "" {
 		return domainerror.ErrCourseInvalid
+	}
+	if !v.IsPlatform && !validID(v.EnterpriseID) {
+		return domainerror.ErrCourseForbidden
 	}
 	if err := s.repo.SoftDelete(ctx, v, id); err != nil {
 		s.logger.Error("course delete failed", "course_id", id, "error", err)

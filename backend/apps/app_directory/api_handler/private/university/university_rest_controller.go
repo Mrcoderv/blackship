@@ -19,15 +19,15 @@ func newUniversityOutput(u *models.University) *common.Response[rest_mapper.Univ
 	return common.OK(r)
 }
 
-func (h *Controller) HandleCreateUniversity(ctx context.Context, in *common.EnterpriseRequest[rest_mapper.CreateUniversityPayload]) (*common.Response[rest_mapper.UniversityResponse], error) {
-	u, err := h.svc.Create(ctx, toCreateInput(in))
+func (h *Controller) HandleCreateUniversity(ctx context.Context, in *common.Request[rest_mapper.CreateUniversityPayload]) (*common.Response[rest_mapper.UniversityResponse], error) {
+	u, err := h.svc.Create(ctx, toCreateInput(ctx, in))
 	if err != nil {
 		return nil, err
 	}
 	return newUniversityOutput(u), nil
 }
 
-func (h *Controller) HandleUpdateUniversity(ctx context.Context, in *common.EnterpriseRequest[rest_mapper.UpdateUniversityPayload]) (*common.Response[rest_mapper.UniversityResponse], error) {
+func (h *Controller) HandleUpdateUniversity(ctx context.Context, in *common.Request[rest_mapper.UpdateUniversityPayload]) (*common.Response[rest_mapper.UniversityResponse], error) {
 	u, err := h.svc.Update(ctx, toUpdateInput(in))
 	if err != nil {
 		return nil, err
@@ -35,7 +35,7 @@ func (h *Controller) HandleUpdateUniversity(ctx context.Context, in *common.Ente
 	return newUniversityOutput(u), nil
 }
 
-func (h *Controller) HandleDeleteUniversity(ctx context.Context, in *common.EnterpriseRequest[rest_mapper.DeleteUniversityByIDPayload]) (*common.Response[common.Empty], error) {
+func (h *Controller) HandleDeleteUniversity(ctx context.Context, in *common.Request[rest_mapper.DeleteUniversityByIDPayload]) (*common.Response[common.Empty], error) {
 	if err := h.svc.Delete(ctx, in.EnterpriseID, in.Body.ID); err != nil {
 		return nil, err
 	}
@@ -81,11 +81,17 @@ func (h *Controller) HandleGetUniversityPartners(ctx context.Context, _ *struct{
 	return common.OK(rest_mapper.UniversityPartnersResponse{Items: rest_mapper.NonNilStrings(names)}), nil
 }
 
-func toCreateInput(r *common.EnterpriseRequest[rest_mapper.CreateUniversityPayload]) port.CreateInput {
+func toCreateInput(ctx context.Context, r *common.Request[rest_mapper.CreateUniversityPayload]) port.CreateInput {
 	b := r.Body
+	isPlatform := models.ActorFrom(ctx).IsAdmin
+	enterpriseID := r.EnterpriseID
+	if isPlatform {
+		enterpriseID = ""
+	}
 
 	in := port.CreateInput{
-		EnterpriseID:            r.EnterpriseID,
+		EnterpriseID:            enterpriseID,
+		IsPlatform:              isPlatform,
 		CreatedByEnterpriseName: b.CreatedByEnterpriseName,
 		Name:                    b.Name,
 		CountryISO:              b.CountryISO,
@@ -106,7 +112,7 @@ func toCreateInput(r *common.EnterpriseRequest[rest_mapper.CreateUniversityPaylo
 	return in
 }
 
-func toUpdateInput(r *common.EnterpriseRequest[rest_mapper.UpdateUniversityPayload]) port.UpdateInput {
+func toUpdateInput(r *common.Request[rest_mapper.UpdateUniversityPayload]) port.UpdateInput {
 	b := r.Body
 
 	in := port.UpdateInput{
