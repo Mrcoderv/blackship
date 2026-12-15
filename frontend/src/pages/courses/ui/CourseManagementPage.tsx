@@ -262,7 +262,8 @@ export function CourseManagementPage() {
           </div>
           <div className="flex items-center gap-3">
             <Badge variant="outline" size="md">
-              {total} {hasActiveFilters ? "matching" : "available"}
+              {total.toLocaleString()}{" "}
+              {hasActiveFilters ? "matching courses" : "available"}
             </Badge>
           </div>
         </div>
@@ -396,12 +397,6 @@ export function CourseManagementPage() {
             getRowKey={(course) => course.id}
             minWidth={1120}
             ariaLabel="Course results"
-            summary={
-              <>
-                <span className="font-semibold text-slate-900">{total}</span>{" "}
-                matching courses
-              </>
-            }
             hint="Select a row for details"
             page={currentPage}
             pageCount={pageCount}

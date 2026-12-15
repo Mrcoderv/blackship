@@ -228,7 +228,8 @@ export function UniversitiesPage() {
             </p>
           </div>
           <Badge variant="outline" size="md">
-            Total: {total.toLocaleString()} matching universities
+            {total.toLocaleString()}{" "}
+            {hasActiveFilters ? "matching universities" : "available"}
           </Badge>
         </div>
 

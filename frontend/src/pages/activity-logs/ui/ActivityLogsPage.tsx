@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { Activity, ChevronRight, RefreshCw, SearchX } from 'lucide-react';
+import { Activity, RefreshCw, SearchX } from 'lucide-react';
 import { fetchActivityLogs, type ActivityLog } from '@/shared/api';
 import { Avatar, Badge, Button, DataTable, SearchBar, type DataTableColumn } from '@/shared/ui';
 import { useDebouncedValue } from '@/shared/lib';
@@ -137,12 +137,6 @@ export function ActivityLogsPage() {
         </time>
       ),
     },
-    {
-      key: 'open',
-      header: '',
-      className: 'w-8',
-      cell: () => <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />,
-    },
   ];
 
   return (
@@ -161,7 +155,7 @@ export function ActivityLogsPage() {
             </p>
           </div>
           <Badge variant="outline" size="md">
-            {total.toLocaleString()} {hasFilters ? 'matching' : total === 1 ? 'entry' : 'entries'}
+            {total.toLocaleString()} {hasFilters ? 'matching entries' : 'available'}
           </Badge>
         </div>
 
@@ -274,12 +268,6 @@ export function ActivityLogsPage() {
               rows={items}
               getRowKey={(row) => String(row.id)}
               minWidth={1120}
-              summary={
-                <>
-                  <span className="font-semibold text-slate-900">{total.toLocaleString()}</span>{' '}
-                  {total === 1 ? 'entry' : 'entries'}
-                </>
-              }
               hint="Select a row for details"
               page={page}
               pageCount={pageCount}

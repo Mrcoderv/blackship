@@ -57,17 +57,20 @@ export function DataTable<T>({
       className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
       aria-label={ariaLabel}
     >
-      {summary ? (
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-2 sm:px-5">
-          <p className="m-0 text-sm text-slate-500">{summary}</p>
-          {hint ? (
-            <span className="hidden text-xs text-slate-400 sm:inline">{hint}</span>
-          ) : null}
+      {summary || hint ? (
+        <div
+          className={[
+            'flex shrink-0 items-center border-b border-slate-200 px-4 py-2 sm:px-5',
+            summary && hint ? 'justify-between' : summary ? 'justify-start' : 'justify-end',
+          ].join(' ')}
+        >
+          {summary ? <p className="m-0 text-sm text-slate-500">{summary}</p> : null}
+          {hint ? <span className="text-xs text-slate-400">{hint}</span> : null}
         </div>
       ) : null}
 
-      <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
-        <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
+      <div className="min-h-0 flex-1 overflow-auto overscroll-contain [scrollbar-gutter:stable]">
+        <table className="w-full border-separate border-spacing-0 text-left text-sm" style={{ minWidth }}>
           <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-slate-600">
             <tr>
               {columns.map((column, index) => (
