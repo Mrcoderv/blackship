@@ -3,7 +3,7 @@ export function Footer() {
 
     return (
         <footer className="mt-auto border-t border-slate-200 bg-slate-50">
-            <div className="mx-auto flex max-w-[72rem] flex-col items-center justify-between gap-3 px-4 py-6 sm:flex-row sm:px-6">
+            <div className="mx-auto flex max-w-[72rem] flex-col items-center justify-between gap-2 px-4 py-3 sm:flex-row sm:px-6">
                 <p className="m-0 text-sm text-slate-500">
                     © {year} Asterconsult Centralized Directory. All rights reserved.
                 </p>

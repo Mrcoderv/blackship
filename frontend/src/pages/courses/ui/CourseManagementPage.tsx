@@ -25,7 +25,7 @@ import {
 } from "@/shared/ui";
 import { CourseDelete, CourseUpdate } from "@/pages/courses/ui/CourseEditors";
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 18;
 
 export function CourseManagementPage() {
   const [query, setQuery] = useState("");
@@ -182,7 +182,7 @@ export function CourseManagementPage() {
       cell: (course) => {
         const partner = partnerFor(course);
         return partner ? (
-          <Badge variant="primary" dotColor="#4f46e5">
+          <Badge variant="primary" dotColor="#6d28d9">
             {partner}
           </Badge>
         ) : (
@@ -193,7 +193,7 @@ export function CourseManagementPage() {
     {
       key: "updated",
       header: "Updated at",
-      className: "text-slate-600",
+      className: "whitespace-nowrap tabular-nums text-slate-600",
       cell: (course) => formatDateTime(course.updated_at),
     },
     {
@@ -244,18 +244,18 @@ export function CourseManagementPage() {
   ];
 
   return (
-    <main className="min-h-[calc(100vh-7rem)] bg-slate-50 px-4 py-8 sm:px-6 lg:py-10">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+    <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50 px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3">
+        <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
+            <p className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-600">
               <BookOpen className="h-4 w-4" aria-hidden="true" /> Directory
               management
             </p>
             <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Courses
             </h1>
-            <p className="mb-0 mt-2 max-w-2xl text-sm text-slate-500">
+            <p className="mb-0 mt-1 max-w-2xl text-sm text-slate-500">
               Search by course name, code, ID, or university country; use
               partner and university filters to narrow results.
             </p>
@@ -268,6 +268,7 @@ export function CourseManagementPage() {
         </div>
 
         <SearchBar
+          className="shrink-0"
           query={query}
           onQueryChange={(value) => {
             setQuery(value);
@@ -422,7 +423,7 @@ export function CourseManagementPage() {
                 {selected.status || "Unknown"}
               </Badge>
               {partnerFor(selected) ? (
-                <Badge variant="primary" dotColor="#4f46e5">
+                <Badge variant="primary" dotColor="#6d28d9">
                   {partnerFor(selected)}
                 </Badge>
               ) : null}

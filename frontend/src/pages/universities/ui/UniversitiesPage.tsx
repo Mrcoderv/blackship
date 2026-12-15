@@ -24,7 +24,7 @@ import {
 import { UniversityDelete, UniversityUpdate } from "@/pages/universities/ui/UniversityEditors";
 import { useDebouncedValue, useFilteredPage } from "@/shared/lib";
 
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 18;
 
 function partnerName(university: UniversitySummary): string {
   return (
@@ -148,7 +148,7 @@ export function UniversitiesPage() {
       cell: (university) => {
         const partner = partnerName(university);
         return partner ? (
-          <Badge variant="primary" dotColor="#4f46e5">
+          <Badge variant="primary" dotColor="#6d28d9">
             {partner}
           </Badge>
         ) : (
@@ -159,7 +159,7 @@ export function UniversitiesPage() {
     {
       key: "updated",
       header: "Updated at",
-      className: "text-slate-600",
+      className: "whitespace-nowrap tabular-nums text-slate-600",
       cell: (university) => formatDateTime(university.updated_at),
     },
     {
@@ -211,28 +211,29 @@ export function UniversitiesPage() {
   ];
 
   return (
-    <main className="min-h-[calc(100vh-7rem)] bg-slate-50 px-4 py-8 sm:px-6 lg:py-10">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+    <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50 px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3">
+        <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
+            <p className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-600">
               <GraduationCap className="h-4 w-4" aria-hidden="true" /> Directory
               management
             </p>
             <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Universities
             </h1>
-            <p className="mb-0 mt-2 max-w-2xl text-sm text-slate-500">
+            <p className="mb-0 mt-1 max-w-2xl text-sm text-slate-500">
               Search and manage university records, partner details, and
               publishing status.
             </p>
           </div>
           <Badge variant="outline" size="md">
-            {total} records
+            Total: {total.toLocaleString()} matching universities
           </Badge>
         </div>
 
         <SearchBar
+          className="shrink-0"
           query={query}
           onQueryChange={setQuery}
           label="Search universities"
@@ -324,12 +325,6 @@ export function UniversitiesPage() {
             getRowKey={(university) => university.id}
             minWidth={980}
             ariaLabel="University results"
-            summary={
-              <>
-                <span className="font-semibold text-slate-900">{total}</span>{" "}
-                matching universities
-              </>
-            }
             hint="Select a row for details"
             page={currentPage}
             pageCount={pageCount}
@@ -351,7 +346,7 @@ export function UniversitiesPage() {
                 {selected.status || "Unknown"}
               </Badge>
               {partnerName(selected) ? (
-                <Badge variant="primary" dotColor="#4f46e5">
+                <Badge variant="primary" dotColor="#6d28d9">
                   {partnerName(selected)}
                 </Badge>
               ) : null}

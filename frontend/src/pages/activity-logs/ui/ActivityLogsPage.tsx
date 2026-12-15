@@ -14,7 +14,7 @@ import {
 } from '@/pages/activity-logs/model/format';
 import { ActivityLogDetails } from '@/pages/activity-logs/ui/ActivityLogDetails';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 18;
 
 const controlClass =
   'h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100';
@@ -129,6 +129,7 @@ export function ActivityLogsPage() {
     {
       key: 'time',
       header: 'Time',
+      className: 'whitespace-nowrap tabular-nums',
       cell: (row) => (
         <time dateTime={row.changed_at} className="block whitespace-nowrap text-slate-700">
           {formatDate(row.changed_at)}
@@ -145,17 +146,17 @@ export function ActivityLogsPage() {
   ];
 
   return (
-    <main className="min-h-[calc(100vh-7rem)] bg-slate-50 px-4 py-8 sm:px-6 lg:py-10">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+    <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50 px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3">
+        <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">
+            <p className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-600">
               <Activity className="h-4 w-4" aria-hidden="true" /> Directory management
             </p>
             <h1 className="m-0 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Activity logs
             </h1>
-            <p className="mb-0 mt-2 max-w-2xl text-sm text-slate-500">
+            <p className="mb-0 mt-1 max-w-2xl text-sm text-slate-500">
               Every change made to universities and courses. Select a row to see exactly what changed.
             </p>
           </div>
@@ -165,6 +166,7 @@ export function ActivityLogsPage() {
         </div>
 
         <SearchBar
+          className="shrink-0"
           query={enterprise}
           onQueryChange={changeFilter(setEnterprise)}
           label="Search activity by name, email, enterprise name or ID"
@@ -173,10 +175,10 @@ export function ActivityLogsPage() {
         />
 
         <section
-          className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+          className="shrink-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4"
           aria-label="Activity filters"
         >
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end">
             <label className="block text-xs font-medium text-slate-600">
               Section
               <select
@@ -265,7 +267,7 @@ export function ActivityLogsPage() {
             </p>
           </div>
         ) : (
-          <div className={logsQuery.isPlaceholderData ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+          <div className={`flex min-h-0 flex-1 flex-col ${logsQuery.isPlaceholderData ? 'opacity-60 transition-opacity' : 'transition-opacity'}`}>
             <DataTable
               ariaLabel="Activity log"
               columns={columns}
