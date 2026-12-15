@@ -27,6 +27,21 @@
   --radius-xl: 0.625rem;
 }
 
+/* Comfortable reading defaults */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-brand) 22%, white);
+  color: var(--color-ink);
+}
+
 main h1 {
   font-weight: 600;
 }
@@ -35,6 +50,7 @@ main h1 + p {
   color: #475569;
 }
 
+/* Native dialog drawer entrance */
 @keyframes drawer-in {
   from {
     transform: translateX(1.5rem);
@@ -54,4 +70,37 @@ main h1 + p {
   .drawer[open] {
     animation: none;
   }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility for screen-reader-only content that becomes visible on focus */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
 }
