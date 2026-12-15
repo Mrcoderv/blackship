@@ -14,7 +14,7 @@ const NAV_ITEMS = [
 export function Sidebar() {
   return (
     <aside
-      className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex"
+      className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex"
       aria-label="Application sidebar"
     >
       <Link
