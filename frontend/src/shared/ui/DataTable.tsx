@@ -60,7 +60,7 @@ export function DataTable<T>({
       {summary || hint ? (
         <div
           className={[
-            'flex shrink-0 items-center border-b border-slate-200 px-4 py-2 sm:px-5',
+            'flex shrink-0 items-center border-b border-slate-200 px-4 py-2.5 sm:px-5',
             summary && hint ? 'justify-between' : summary ? 'justify-start' : 'justify-end',
           ].join(' ')}
         >
@@ -76,7 +76,8 @@ export function DataTable<T>({
               {columns.map((column, index) => (
                 <th
                   key={column.key}
-                  className={`sticky top-0 z-10 border-b border-slate-200 bg-slate-50 py-2 ${cellClass(index, column)}`}
+                  scope="col"
+                  className={`sticky top-0 z-10 border-b border-slate-200 bg-slate-50 py-2.5 ${cellClass(index, column)}`}
                 >
                   {column.header}
                 </th>
@@ -92,16 +93,27 @@ export function DataTable<T>({
                 key={key}
                 aria-selected={onRowClick ? active : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
+                onKeyDown={
+                  onRowClick
+                    ? (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          onRowClick(row);
+                        }
+                      }
+                    : undefined
+                }
+                tabIndex={onRowClick ? 0 : undefined}
                 className={[
                   'transition-colors',
-                  onRowClick ? 'cursor-pointer' : '',
+                  onRowClick ? 'cursor-pointer focus-visible:outline-none focus-visible:bg-indigo-50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/30' : '',
                   active ? 'bg-indigo-50/70' : 'hover:bg-slate-50/80',
                 ]
                   .filter(Boolean)
                   .join(' ')}
               >
                 {columns.map((column, index) => (
-                  <td key={column.key} className={`py-1 align-middle ${cellClass(index, column)}`}>
+                  <td key={column.key} className={`py-2.5 align-middle ${cellClass(index, column)}`}>
                     {column.cell(row)}
                   </td>
                 ))}
@@ -113,7 +125,7 @@ export function DataTable<T>({
       </div>
 
       {onPageChange ? (
-        <div className="flex shrink-0 items-center justify-between gap-4 border-t border-slate-200 px-4 py-2 sm:px-5">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-t border-slate-200 px-4 py-2.5 sm:px-5">
           <p className="m-0 text-xs text-slate-500">
             Page {page} of {pageCount}
           </p>
