@@ -95,7 +95,7 @@ export function DataTable<T>({
                   .join(' ')}
               >
                 {columns.map((column, index) => (
-                  <td key={column.key} className={`py-3 ${cellClass(index, column)}`}>
+                  <td key={column.key} className={`py-1 ${cellClass(index, column)}`}>
                     {column.cell(row)}
                   </td>
                 ))}

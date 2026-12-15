@@ -24,7 +24,7 @@ import {
 import { UniversityDelete, UniversityUpdate } from "@/pages/universities/ui/UniversityEditors";
 import { useDebouncedValue, useFilteredPage } from "@/shared/lib";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 30;
 
 function partnerName(university: UniversitySummary): string {
   return (
@@ -355,6 +355,9 @@ export function UniversitiesPage() {
                   {partnerName(selected)}
                 </Badge>
               ) : null}
+              {typeof selected.updated_version === "number" ? (
+                <Badge variant="outline">v{selected.updated_version}</Badge>
+              ) : null}
             </>
           ) : null
         }
@@ -368,6 +371,14 @@ export function UniversitiesPage() {
                   value: selected.country_name || selected.country_iso,
                 },
                 { label: "Partner", value: partnerName(selected) },
+                {
+                  label: "Version",
+                  value:
+                    typeof (recordQuery.data?.updated_version ?? selected.updated_version) ===
+                    "number"
+                      ? `v${recordQuery.data?.updated_version ?? selected.updated_version}`
+                      : null,
+                },
                 {
                   label: "Enterprise ID",
                   value: selected.created_by_enterprise_id ? (

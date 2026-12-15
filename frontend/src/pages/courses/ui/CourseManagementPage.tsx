@@ -25,7 +25,7 @@ import {
 } from "@/shared/ui";
 import { CourseDelete, CourseUpdate } from "@/pages/courses/ui/CourseEditors";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 30;
 
 export function CourseManagementPage() {
   const [query, setQuery] = useState("");
