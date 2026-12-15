@@ -54,6 +54,7 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
 
   const countryLabel = university?.country_name || university?.country_iso;
   const partner = university ? universityPartner(university) : '';
+  const universityVersion = versionFor(university);
 
   return (
     <main className="min-h-[calc(100vh-7rem)] bg-slate-50 px-4 py-8 sm:px-6 lg:py-10">
@@ -80,6 +81,7 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
               <div className="flex flex-wrap gap-2">
                 <Badge variant={statusVariant(university.status)}>{university.status || 'Unknown'}</Badge>
                 {partner ? <Badge variant="primary" dotColor="#4f46e5">{partner}</Badge> : null}
+                {universityVersion ? <Badge variant="outline">v{universityVersion}</Badge> : null}
                 <Badge variant="outline">Updated {formatDateTime(university.updated_at)}</Badge>
               </div>
             </header>
@@ -89,9 +91,10 @@ export function UniversityDetailPage({ id }: UniversityDetailPageProps) {
               simpleContent={(
                 <section className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-4" aria-label="Directory highlights">
                   <h3 className="m-0 text-xs font-semibold uppercase tracking-wide text-indigo-800">Directory highlights</h3>
-                  <dl className="mb-0 mt-3 grid gap-3 sm:grid-cols-3">
+                  <dl className="mb-0 mt-3 grid gap-3 sm:grid-cols-4">
                     <div><dt className="text-xs text-slate-500">Country</dt><dd className="m-0 mt-1 text-sm font-medium text-slate-800">{countryLabel || '—'}</dd></div>
                     <div><dt className="text-xs text-slate-500">Partner</dt><dd className="m-0 mt-1 text-sm font-medium text-slate-800">{partner || '—'}</dd></div>
+                    <div><dt className="text-xs text-slate-500">Version</dt><dd className="m-0 mt-1 text-sm font-medium text-slate-800">{universityVersion ? `v${universityVersion}` : '—'}</dd></div>
                     <div><dt className="text-xs text-slate-500">Updated at</dt><dd className="m-0 mt-1 text-sm font-medium text-slate-800">{formatDateTime(university.updated_at)}</dd></div>
                   </dl>
                 </section>
