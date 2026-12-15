@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Filter, GraduationCap, SearchX } from "lucide-react";
+import { ArrowUpRight, Filter, GraduationCap, SearchX, AlertCircle } from "lucide-react";
 import {
   fetchUniversityById,
   fetchUniversityPage,
@@ -16,8 +16,11 @@ import {
   Combobox,
   DataTable,
   DirectoryFilterBar,
+  EmptyState,
+  FilterChip,
   RecordDrawer,
   SearchBar,
+  TableSkeleton,
   drawerLinkClass,
   type DataTableColumn,
 } from "@/shared/ui";
@@ -102,6 +105,7 @@ export function UniversitiesPage() {
       ? universitiesQuery.error.message
       : "The university list could not be loaded.";
   const hasActiveFilters = Boolean(query.trim() || partnerQuery.trim() || asterconsultOnly);
+  const isInitialLoading = universitiesQuery.isPending && !universitiesQuery.isPlaceholderData;
 
   const clearAllFilters = () => {
     setQuery("");
@@ -191,7 +195,7 @@ export function UniversitiesPage() {
               setSelected(university);
             }}
             aria-label={`View details of ${university.name || "university"}`}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             View details
           </button>
@@ -201,7 +205,7 @@ export function UniversitiesPage() {
             onClick={(event) => event.stopPropagation()}
             aria-label={`Open ${university.name || "university"} page`}
             title="Open full page"
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 no-underline transition hover:bg-indigo-50 hover:text-indigo-700"
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 no-underline transition hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -211,7 +215,10 @@ export function UniversitiesPage() {
   ];
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50 px-4 py-3 sm:px-6 sm:py-4">
+    <main
+      id="main-content"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50 px-4 py-3 sm:px-6 sm:py-4"
+    >
       <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-3">
         <div className="flex shrink-0 flex-wrap items-end justify-between gap-4">
           <div>
@@ -252,7 +259,7 @@ export function UniversitiesPage() {
                 leftIcon={<Filter className="h-3.5 w-3.5" />}
                 onClick={() => setAsterconsultOnly((value) => !value)}
               >
-                is_asterconsult only
+                Asterconsult only
               </Button>
               <Button
                 variant="secondary"
@@ -263,6 +270,34 @@ export function UniversitiesPage() {
                 Clear filters
               </Button>
             </>
+          }
+          footer={
+            hasActiveFilters ? (
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+                <span className="text-xs font-medium text-slate-500">Active:</span>
+                {query.trim() ? (
+                  <FilterChip
+                    label={`Search: “${query.trim()}”`}
+                    removeLabel="Clear search"
+                    onRemove={() => setQuery("")}
+                  />
+                ) : null}
+                {partnerQuery.trim() ? (
+                  <FilterChip
+                    label={`Partner: ${partnerQuery.trim()}`}
+                    removeLabel="Clear partner filter"
+                    onRemove={() => setPartnerQuery("")}
+                  />
+                ) : null}
+                {asterconsultOnly ? (
+                  <FilterChip
+                    label="Asterconsult only"
+                    removeLabel="Turn off Asterconsult filter"
+                    onRemove={() => setAsterconsultOnly(false)}
+                  />
+                ) : null}
+              </div>
+            ) : null
           }
         >
           <div className="grid min-w-0 gap-4">
@@ -283,42 +318,41 @@ export function UniversitiesPage() {
           </div>
         </DirectoryFilterBar>
 
-        {universitiesQuery.isPending ? (
-          <div
-            className="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center text-sm text-slate-500"
-            role="status"
-          >
-            Loading universities…
-          </div>
+        {isInitialLoading ? (
+          <TableSkeleton rows={8} columns={5} label="Loading universities…" />
         ) : universitiesQuery.isError ? (
-          <div
-            className="rounded-xl border border-red-200 bg-white px-6 py-12 text-center"
+          <EmptyState
+            tone="danger"
             role="alert"
-          >
-            <p className="m-0 text-sm font-semibold text-red-700">
-              Unable to load universities
-            </p>
-            <p className="mb-4 mt-2 text-sm text-slate-500">{errorMessage}</p>
-            <Button
-              variant="secondary"
-              onClick={() => void universitiesQuery.refetch()}
-            >
-              Try again
-            </Button>
-          </div>
+            icon={<AlertCircle className="h-6 w-6" />}
+            title="Unable to load universities"
+            description={errorMessage}
+            action={
+              <Button
+                variant="secondary"
+                onClick={() => void universitiesQuery.refetch()}
+              >
+                Try again
+              </Button>
+            }
+          />
         ) : pageItems.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center">
-            <SearchX
-              className="mx-auto h-8 w-8 text-slate-300"
-              aria-hidden="true"
-            />
-            <h2 className="mb-1 mt-3 text-base font-semibold text-slate-800">
-              No universities found
-            </h2>
-            <p className="m-0 text-sm text-slate-500">
-              Try another name, slug, country, or partner, or turn off the filter.
-            </p>
-          </div>
+          <EmptyState
+            icon={<SearchX className="h-6 w-6" />}
+            title="No universities found"
+            description={
+              hasActiveFilters
+                ? "Try another name, slug, country, or partner, or clear the filters."
+                : "There are no university records to show yet."
+            }
+            action={
+              hasActiveFilters ? (
+                <Button variant="outline" size="sm" onClick={clearAllFilters}>
+                  Clear all filters
+                </Button>
+              ) : null
+            }
+          />
         ) : (
           <DataTable
             columns={columns}
